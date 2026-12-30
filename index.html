@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Apprendre à mixer</title>
+<meta name="claude:search" content="Site en français pour apprendre à mixer comme DJ, découpé en catégories et en leçons courtes : bases, platine DDJ-FLX4, transitions, BPM et tonalité, genres, histoire. Un studio sonore à deux platines propose des morceaux d'entraînement par genre, un lecteur par platine avec repérage des mesures, et des exercices guidés qui se valident seuls. On peut aussi charger ses propres fichiers audio sur les platines et suivre une liste de vrais titres à écouter. L'accent est mis sur la funk, la soul, la disco, la house et la techno. Aplats jaunes, platine A rouge, platine B bleue. Autres noms : cours de DJ, tutoriel de mix, simulateur de platines, beatmatching.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a1f);--ink:light-dark(#17161a,#f4f2ee);--soft:light-dark(#5a5860,#b9b5bf);--line:light-dark(#d9d7dc,#3d3a44);--tint:light-dark(#f3f1f4,#27252d);--y:#ffd21f;--k:#17161a;--a:light-dark(#d9301a,#ff705a);--b:light-dark(#2447e0,#8da2ff);--A:#f2452d;--B:#5b7bff;--ok:light-dark(#14713d,#7fdca5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto}.pad{padding-inline:max(4vw,16px)}
+h1,h2{font-weight:850;font-stretch:120%;line-height:1.06;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px;line-height:1.2;font-weight:800;margin:30px 0 10px}h4{font-size:18px;line-height:1.25;font-weight:750;margin:0 0 6px}
+p{margin:0 0 14px;max-width:66ch}.lead{font-size:18.5px}a{color:inherit}.key{font-size:15px;color:var(--soft)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border:0;border-radius:10px;background:var(--k);color:#fff;font-weight:750;text-decoration:none}.btn:hover{background:#3a3841}.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.y{background:var(--y);color:var(--k)}
+.scroll{overflow-x:auto}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px}.g2 p{margin:0}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px}.pick button{min-height:44px;padding:4px 14px;border:0;border-radius:22px;background:var(--tint);font-weight:650;font-size:15.5px}.pick button:hover{background:var(--line)}.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}td:first-child{font-weight:700}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-size:18px}.stack td:not(:first-child)::before{content:attr(data-l)" : ";font-weight:700}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:9;background:var(--k);color:#fff}.top .in{display:flex;align-items:center;gap:20px;min-height:56px}
+.top a{text-decoration:none;font-weight:650;font-size:15.5px}.brand{font-weight:850!important;font-stretch:115%;margin-right:auto;font-size:17px!important}
+#menu{display:flex;gap:4px}#menu a{padding:10px 11px;border-radius:8px}#menu a:hover{background:#3a3841}#menu a[aria-current=page]{background:var(--y);color:var(--k)}
+#mb{display:none;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--y);color:var(--k);font-weight:750}
+@media(max-width:1130px){#mb{display:block}#menu{display:none;position:absolute;left:0;right:0;top:56px;background:var(--k);padding:8px max(4vw,16px) 18px;flex-direction:column;box-shadow:0 16px 24px #0006}#menu.open{display:flex}#menu a{font-size:19px;padding:12px}}
+</style>
+<header class="top pad"><div class="in"><a class="brand" href="#accueil">Apprendre à mixer</a><button id="mb" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Catégories"></nav></div></header>
+
+<main>
+<style>
+.hero{background:var(--y);color:var(--k);padding-block:clamp(28px,4.5vw,60px)}.hero .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 44px;align-items:center}.hero p{font-size:18.5px}.hero .bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.flx{display:block;width:100%;filter:none}.flx g[data-m]{cursor:pointer}.flx g[data-m]:hover .z{fill:#6a6675}.flx g.on .z{fill:var(--y)}.flx .z{fill:#45424d}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 40px;padding-block:44px 64px}.cats h2{font-size:24px;margin-bottom:4px}.cats h2 a{text-decoration:none}.cats h2 a:hover{text-decoration:underline}.cats p{color:var(--soft);margin-bottom:8px}
+.cats ul{list-style:none;margin:0;padding:0}.cats li a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;min-height:44px;border-top:1px solid var(--line);text-decoration:none;font-weight:600}.cats li a:hover{color:var(--b)}.vu{color:var(--ok);font-size:14px;font-weight:700}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}}
+</style>
+<section class="pg" data-id="accueil" data-t="Accueil">
+<div class="hero pad"><div class="in"><div><h1>Apprendre à mixer</h1><p>De la funk à la techno : des leçons courtes, et un studio pour essayer chaque geste.</p><div class="bs"><a class="btn" href="#studio">M'entraîner</a><a class="btn o" id="res" href="#bases-compter">Commencer les bases</a></div></div>
+<div><svg class="flx" viewBox="0 0 960 540" role="group" aria-label="Schéma de la DDJ-FLX4, chaque zone mène à son explication"></svg><p style="font-size:15px;margin:10px 0 0">Touche une commande de la platine pour savoir à quoi elle sert.</p></div></div></div>
+<div class="pad"><div class="in cats" id="cats"></div></div>
+</section>
+
+<style>
+.st0{background:var(--y);color:var(--k);padding-block:22px 34px}.st0 h1{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+#xl{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}#xl button{min-height:44px;border:0;border-radius:22px;padding:4px 14px;background:#17161a1c;color:var(--k);font-weight:650;font-size:15px}#xl button:hover{background:#17161a33}#xl button[aria-pressed=true]{background:var(--k);color:#fff}
+.lab{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.ex{background:#fff;color:var(--k);border-radius:14px;padding:18px}.ex h2{font-size:22px}.ex p{font-size:16px;margin-bottom:10px}.ex ol{margin:0 0 12px;padding:0;list-style:none}.ex li{padding:8px 0 8px 30px;position:relative;border-top:1px solid #d9d7dc;font-size:16px;line-height:1.35;color:#6a6771}.ex li::before{content:"";position:absolute;left:2px;top:10px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #a5a2ab}.ex li.cur{color:var(--k);font-weight:700}.ex li.cur::before{box-shadow:inset 0 0 0 5px #d9301a}.ex li.ok::before{background:#14713d;box-shadow:none;content:"✓";color:#fff;font-size:13px;line-height:18px;text-align:center}
+.ex .win{background:#14713d;color:#fff;border-radius:8px;padding:10px 12px;font-weight:650}.ex .bs{display:flex;flex-wrap:wrap;gap:8px}.ex .btn{min-height:44px;padding:4px 14px;font-size:15px}
+.con{background:var(--k);color:#f4f2ee;border-radius:16px;padding:14px}.con canvas{display:block;width:100%;height:104px;background:#000;border-radius:8px}
+#st{margin:10px 0 0;min-height:26px;font-size:15.5px;font-weight:650;line-height:1.35;max-width:none}
+#hp{background:#2b2931;border-radius:8px;padding:10px 12px;margin:10px 0 12px;min-height:74px;font-size:15px;line-height:1.4;max-width:none}#hp b{color:var(--y)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);gap:14px}
+.dk{display:grid;gap:8px;align-content:start}.dk select{width:100%;min-height:44px;border:0;border-radius:8px;background:var(--c);color:#fff;font-weight:700;font-size:16px;padding:0 8px}.dk select option{background:#fff;color:#17161a}
+.scr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;font-size:14px;color:#cfcbd6;}.scr b{font-size:28px;line-height:1.1;font-weight:850;color:#fff}
+.jr{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px}
+.jog{width:min(100%,190px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;touch-action:none;cursor:grab;background:radial-gradient(circle,var(--c) 0 23%,#0b0b0d 23.5% 26%,#34323a 26.5% 74%,#1f1e23 74.5% 90%,#4a4751 91%)}
+.jog i{position:absolute;inset:0;border-radius:50%}.jog i::after{content:"";position:absolute;left:calc(50% - 2px);top:12%;width:4px;height:26%;background:#fff;border-radius:2px}
+.vs{display:grid;justify-items:center;font-size:13px;gap:2px;grid-template-rows:auto 1fr}.vs input{writing-mode:vertical-lr;width:40px;height:100%;min-height:120px;accent-color:var(--c);margin:0}
+.bt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.con button{min-height:44px;border:0;border-radius:8px;background:#3a3841;color:#fff;font-weight:700;font-size:14px;padding:2px 4px;line-height:1.15}.con button:hover{background:#514e5a}.con button.on{background:var(--c)}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;align-content:start;background:#222127;border-radius:10px;padding:10px 8px}.mx>span{text-align:center;font-weight:800;color:var(--c)}
+.kn{display:grid;justify-items:center;font-size:13px;touch-action:none;cursor:ns-resize;position:relative;border-radius:8px;user-select:none;-webkit-user-select:none}.kn input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}.kn:focus-within{outline:3px solid var(--B)}
+.kn i{width:44px;height:44px;border-radius:50%;background:#56525f;box-shadow:inset 0 0 0 4px #17161a;position:relative;transform:rotate(calc((var(--v,50) - 50)*2.7deg))}.kn i::after{content:"";position:absolute;left:20px;top:4px;width:4px;height:17px;border-radius:2px;background:var(--c)}
+.mx .vs input{min-height:84px;height:84px;direction:rtl}.xf{grid-column:1/-1;font-size:13px;text-align:center}.xf input{width:100%;height:36px;margin:0;accent-color:var(--y)}
+.hl{box-shadow:0 0 0 3px var(--y)!important;border-radius:10px;animation:hl 1.1s infinite alternate}.jog.hl{border-radius:50%}@keyframes hl{to{box-shadow:0 0 0 6px #ffd21f88}}
+.dk .ge{background:#3a3841}
+.own{position:relative;display:grid;place-items:center;text-align:center;min-height:44px;border-radius:8px;box-shadow:inset 0 0 0 2px #6a6675;font-weight:700;font-size:14px;cursor:pointer;padding:4px 6px;line-height:1.2}.own:hover{background:#2b2931}.own:focus-within{outline:3px solid var(--B)}.own input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:0}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:13px}.gr label{grid-column:span 2;display:flex;align-items:center;gap:6px}.gr label input{width:100%;height:44px;border:0;border-radius:8px;background:#fff;color:#17161a;font-weight:800;font-size:16px;padding:0 8px}.gr .un{grid-column:1/-1}.con button:disabled{opacity:.45;cursor:default}
+.pl{background:#26242c;border-radius:10px;padding:10px;display:grid;gap:8px}.pb{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:6px}.pb [data-c$=play]{font-size:16px;min-height:50px;background:#56525f}.pb [data-c$=play].on{background:var(--c)}.pb [data-c$=mu].on{background:#fff;color:#17161a}
+.pn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;color:#cfcbd6}.pn b{font-size:17.5px;color:#fff;line-height:1.2}
+.tm{position:relative;display:flex;gap:2px}.con .tm button{min-height:34px;border-radius:3px;padding:0 2px 0 4px;font-size:12px;font-weight:600;letter-spacing:-.03em;text-align:left;overflow:hidden;white-space:nowrap;background:color-mix(in srgb,var(--c) var(--e),#3a3841);flex:var(--l) 1 0}.tm .ph0{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #000;pointer-events:none}
+.ms4{display:grid;gap:3px;grid-auto-flow:column;grid-auto-columns:1fr}.ms4 i{height:12px;background:#45424d;border-radius:2px}.ms4 i.p{background:color-mix(in srgb,var(--c) 45%,#45424d)}.ms4 i.n{background:var(--c)}
+.t4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.t4 i{font-style:normal;text-align:center;font-weight:800;font-size:15px;line-height:26px;border-radius:4px;background:#3a3841;color:#cfcbd6}.t4 i.n{background:#fff;color:#17161a}.t4 i.n:first-child{background:var(--y)}
+.ad{margin:0;font-size:14.5px;line-height:1.35;min-height:59px;color:#f4f2ee}
+.path li{flex-basis:78px!important;padding:12px 8px!important}.trs{display:grid}.trs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.trs p{margin:0;font-size:16px;color:var(--soft)}.trs span{display:flex;gap:6px}.trs .btn{min-height:44px;padding:4px 14px;font-size:15px;color:#fff}
+.fx4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;margin:0 0 24px}.fx4 div{background:var(--y);color:var(--k);padding:14px}.fx4 b{display:block;font-size:14px;font-weight:600}.fx4 span{font-weight:800;font-size:18px;line-height:1.25;display:block}
+@media(max-width:1060px){.lab{grid-template-columns:1fr}}
+@media(max-width:680px){.desk{grid-template-columns:1fr 1fr;gap:12px}.mx{grid-column:1/-1;order:3;grid-template-columns:repeat(4,1fr)}.mx>span{grid-column:span 2}.con{padding:10px;margin-inline:-6px}.bt{grid-template-columns:1fr 1fr}.jr{grid-template-columns:minmax(0,1fr) 36px;gap:4px}.vs input{width:34px}.mx .kn:is([data-c="a.hi"],[data-c="a.mid"]){order:1}.mx .kn:is([data-c="b.hi"],[data-c="b.mid"]){order:2}.mx .kn:is([data-c="a.low"],[data-c="a.cfx"]){order:3}.mx .kn:is([data-c="b.low"],[data-c="b.cfx"]){order:4}.mx .vs{order:5;grid-column:span 2}.xf{order:6}.bt [data-c$=mt]{grid-column:span 2!important}.pl{padding:7px}.pb{grid-template-columns:repeat(3,1fr);gap:4px}.pb button{font-size:13px}.pb [data-c$=play]{grid-column:1/-1}.pn{flex-wrap:wrap}.con .tm button{font-size:0}.ad{min-height:98px}}
+#cs{display:none}@media(max-width:1060px){#cs:not(:empty){display:block;position:sticky;top:56px;z-index:3;margin:0 0 10px;padding:10px 12px;border-radius:8px;background:var(--y);color:var(--k);font-weight:700;font-size:16px;line-height:1.3;max-width:none}#cs.fin{background:#14713d;color:#fff}.ex ol{display:none}}
+</style>
+<section class="pg" data-id="studio" data-t="S'entraîner" hidden>
+<div class="st0 pad"><div class="in"><h1>S'entraîner</h1><p>Choisis un exercice et suis les étapes : la commande à utiliser s'entoure de jaune. Au casque ou sur enceintes, les basses s'entendent mieux.</p>
+<div id="xl" aria-label="Exercices"></div>
+<div class="lab"><div class="ex" id="ex"></div>
+<div class="con"><p id="cs" aria-live="polite"></p><canvas id="wv" role="img" aria-label="Rythme des deux platines, A en haut, B en bas. Quand les grandes barres se rejoignent, les morceaux sont calés."></canvas><p id="st"></p><div id="hp" aria-live="polite"></div><div class="desk" id="desk"></div></div></div>
+</div></div>
+<div class="pad"><div class="in" style="padding-block:36px 60px"><h2>Choisir les morceaux</h2><p>Choisis un genre, puis envoie un morceau sur la platine A ou B. Ces morceaux sont composés par le site pour l'entraînement : ce ne sont pas des titres existants. Chacun dure 40 mesures, puis recommence. Pour travailler sur tes propres titres, utilise « Charger mon morceau » sous le menu de chaque platine, ou pioche dans <a href="#style-titres">les vrais titres à écouter</a>.</p><div class="pick" id="sg"></div><div id="snd"></div></div></div>
+</section>
+
+<style>
+.ph{background:var(--y);color:var(--k);padding-block:26px 24px}.ph h1{font-size:clamp(30px,4.4vw,46px);margin:0 0 4px}.ph p{margin:0;font-size:18px}
+.bd{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px 56px;padding-block:32px 64px}.sd{display:grid;align-content:start;gap:2px;position:sticky;top:76px;align-self:start}.sd a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:650;line-height:1.25}.sd a:hover{background:var(--tint)}.sd a[aria-current=true]{background:var(--ink);color:var(--bg)}.sd a[aria-current=true] .vu{color:inherit}
+.ms{display:none}.ms select{width:100%;min-height:50px;border:0;border-radius:10px;background:var(--tint);color:var(--ink);font-weight:700;font-size:17px;padding:0 12px}
+.nx{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}.nx .btn:last-child{margin-left:auto}.nx .btn:not(.o){background:var(--y);color:var(--k)}
+@media(max-width:800px){.bd{grid-template-columns:minmax(0,1fr);padding-top:18px}.sd{display:none}.ms{display:block}.nx .btn{flex:1 1 100%;justify-content:center;text-align:center}}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:22px 36px}dt{font-weight:800;font-size:18px}dd{margin:2px 0 0;color:var(--soft)}
+.cnt{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:40px 0 10px}.cnt i{height:34px;background:var(--line)}.cnt i:nth-child(4n+1){background:var(--ink)}.cnt i:first-child{background:var(--A);height:58px;margin-top:-24px}
+ol.st{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 44px}ol.st li{padding:14px 0;border-top:1px solid var(--line)}ol.st b{display:block}
+.flow{display:flex;gap:4px;list-style:none;padding:0;margin:16px 0}.flow li{flex:1 0 116px;background:var(--k);color:#fff;padding:14px 12px;font-size:14px;line-height:1.35}.flow b{display:block;font-size:16px;color:var(--y)}
+.tl h3{margin:0 0 6px;padding-bottom:10px;border-bottom:4px solid var(--ink)}
+.tl div div{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.tl b{font-size:20px;font-weight:850;line-height:1.25}.tl b.k{color:var(--a)}
+.plan{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:20px 0 6px}.plan i{font-style:normal;color:#fff;padding:12px 8px;font-weight:700;font-size:clamp(13px,1.7vw,16px);min-height:64px}.plan .n{background:none}.plan .A{background:#c92c17}.plan .B{background:#2447e0}.plan .l{opacity:.62}.plan span{font-size:13px;line-height:1.3;padding-top:4px}
+.no{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 44px}.no div{padding:16px 0;border-top:1px solid var(--line)}.no p{margin:0}
+.red{background:#c92c17;color:#fff}
+.calc{background:var(--k);color:#fff;border-radius:18px;padding:clamp(18px,3vw,34px);margin:26px 0}.calc .f{display:flex;flex-wrap:wrap;gap:16px;align-items:end}.calc label{display:grid;gap:4px;font-weight:650;flex:1 1 120px;max-width:200px}
+.calc input{width:100%;height:60px;font-size:30px;font-weight:850;border:0;border-radius:8px;padding:0 12px;background:#fff;color:#17161a}.calc .pre{display:flex;flex-wrap:wrap;gap:8px}.calc button{min-height:44px;border:0;border-radius:8px;padding:0 12px;background:#3a3841;color:#fff;font-weight:650;font-size:15px;cursor:pointer}.calc button:hover{background:#514e5a}
+#big{font-size:clamp(40px,8vw,76px);font-weight:850;font-stretch:120%;line-height:1;margin:26px 0 8px;color:var(--y)}
+.zone{display:grid;grid-template-columns:3fr 3fr 4fr 6fr;margin:22px 0 4px;position:relative}.zone span{padding:8px 6px;font-size:13.5px;line-height:1.25;color:#17161a;font-weight:650}.zone i{position:absolute;top:-10px;bottom:-8px;width:5px;background:#fff;outline:2px solid #17161a;transform:translateX(-50%)}
+#vd{font-size:18px;margin:18px 0 0}#dt{color:#cfcbd6;margin:6px 0 0}
+.dr{display:grid;gap:6px;margin:14px 0}.dr div{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;font-size:15px}.dr i{display:block;font-style:normal;height:32px;background:var(--b);color:light-dark(#fff,#17161a);padding:4px 8px;white-space:nowrap;font-weight:700}
+.path{display:flex;gap:4px;margin:16px 0;padding:0;list-style:none}.path li{flex:1 0 104px;background:var(--y);color:#17161a;padding:12px}.path b{display:block;font-size:26px;font-weight:850;line-height:1.1}.path{font-size:14px;line-height:1.3}
+.wh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px;align-items:center}#cam{width:100%;max-width:480px;margin:auto;display:block}#cam g{cursor:pointer}#cam text{font:700 15px Archivo,Arial,sans-serif;text-anchor:middle;pointer-events:none}#kn{font-size:clamp(28px,4vw,42px);font-weight:850;font-stretch:115%;line-height:1.1}
+.gb{display:grid;gap:4px;margin:20px 0 8px}.gb div{display:grid;grid-template-columns:minmax(104px,150px) 1fr;gap:10px;align-items:center;font-size:15px;font-weight:650;line-height:1.15}.gb p{margin:0;max-width:none;height:30px;position:relative;background:var(--tint)}.gb i{position:absolute;top:0;bottom:0;background:var(--c)}.gb span{position:absolute;top:4px;font-size:14px;white-space:nowrap;padding:0 7px}
+
+.ru{display:grid;gap:0}.ru div{display:grid;grid-template-columns:110px minmax(60px,.5fr) 1fr;gap:6px 18px;padding:12px 0;border-top:1px solid var(--line);align-items:center}.ru i{display:block;height:22px;background:var(--a)}.ru p{margin:0;font-size:16px}@media(max-width:640px){.ru div{grid-template-columns:96px 1fr}.ru p{grid-column:1/-1}}
+.cnt i{transition:none}.cnt i.now{background:var(--y)!important;outline:3px solid var(--ink)}
+.stp{counter-reset:s;list-style:none;margin:0 0 16px;padding:0}.stp li{counter-increment:s;position:relative;padding:12px 0 12px 48px;border-top:1px solid var(--line)}.stp li::before{content:counter(s);position:absolute;left:0;top:11px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;display:grid;place-items:center}.stp b{display:block}
+.tip{background:var(--tint);padding:14px 18px;border-radius:10px;margin:20px 0 0;max-width:none}
+#mi{background:var(--tint);border-radius:12px;padding:20px;margin:16px 0;min-height:190px}#mi p{margin-bottom:8px}#mi h3{margin:0 0 8px;font-size:24px}
+.td{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 36px;align-items:start}.td svg{display:block;width:100%;height:210px;background:var(--tint);border-radius:10px}.td h3{margin:0 0 2px;font-size:26px}.td p{margin-bottom:10px}@media(max-width:700px){.td{grid-template-columns:1fr}.td svg{height:150px}}
+.res div{padding:16px 0;border-top:1px solid var(--line)}.res h4{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:20px}.res h4 span{font-size:15px;color:var(--ok)}.res h4 span.x{color:var(--a)}.res h4 small{font-weight:500;font-size:15px;color:var(--soft)}.res p{margin:0 0 4px}
+.no.lt div{border-color:var(--line)}
+</style>
+<section class="pg" data-id="style" data-t="Funk à techno" data-d="Comment mixer la funk, la soul, la disco, la house et la techno, puis passer de l'une à l'autre." hidden></section>
+<section class="pg" data-id="bases" data-t="Bases" data-d="Neuf leçons pour comprendre ce que tu fais avant de toucher aux boutons." hidden>
+<article data-id="compter" data-t="Compter les temps">
+<p class="lead">Avant tout bouton, il y a le compte. Un DJ sait à tout moment où il en est dans le morceau.</p>
+<div class="cnt" id="cnt" aria-hidden="true"></div>
+<p><button class="btn y" id="lis">Écouter et compter</button></p>
+<div class="g2"><p><b>Le temps</b> est la pulsation, celle sur laquelle tu tapes du pied. En house, le kick tombe sur chacun.</p><p><b>La mesure</b> regroupe 4 temps. Compte « 1, 2, 3, 4 » : le 1 est souvent plus appuyé. Ce sont les barres marquées.</p><p><b>La phrase</b> regroupe 8 mesures, donc 32 temps : 15 à 16 secondes à 124 BPM. La barre rouge en est le départ.</p><p><b>Le 1 de la phrase</b> est l'endroit où presque tout change : la basse entre, le break commence, le drop tombe. C'est là que tu lances le morceau suivant.</p></div>
+<h3>Compter une phrase entière</h3><p>Remplace le premier chiffre par le numéro de la mesure : <b>1</b>, 2, 3, 4 ; <b>2</b>, 2, 3, 4 ; <b>3</b>, 2, 3, 4, et ainsi de suite jusqu'à <b>8</b>, 2, 3, 4. Au 1 suivant, quelque chose change presque toujours.</p>
+<p class="tip"><b>À faire :</b> écoute trois morceaux que tu aimes et lève la main à chaque début de phrase. Quand tu tombes juste sans y penser, tu peux mixer.</p>
+</article>
+<article data-id="structure" data-t="Lire un morceau">
+<p class="lead">Un morceau de club est construit en blocs. Les reconnaître te dit quand entrer, quand attendre et quand sortir.</p>
+<div class="ru" id="ru"></div>
+<p class="key" style="margin-top:12px">Structure typique d'un morceau de club. La barre indique l'énergie. En temps, chaque bloc compte 16, 32 ou 64.</p>
+<p class="tip"><b>Les versions comptent :</b> une « extended » ou « club mix » garde une intro et une outro rythmiques. Une version radio démarre souvent sur la voix : prévois une coupe franche plutôt qu'un fondu.</p>
+</article>
+<article data-id="vocabulaire" data-t="Vocabulaire"><p class="lead">Les mots que tu croiseras partout, dans les logiciels comme dans les tutoriels.</p><dl>
+<div><dt>BPM</dt><dd>Battements par minute : la vitesse du morceau.</dd></div>
+<div><dt>Calage, ou beatmatching</dt><dd>Même tempo, puis mêmes temps au même instant. Il faut les deux.</dd></div>
+<div><dt>Phase</dt><dd>Le décalage entre les kicks de A et de B. À tempo égal, elle peut encore être fausse.</dd></div>
+<div><dt>Phrase</dt><dd>Un bloc de 16 ou 32 temps. Caler les phrases, c'est faire coïncider la structure des morceaux.</dd></div>
+<div><dt>Cue et hot cue</dt><dd>Repères posés dans le morceau pour y revenir d'une touche.</dd></div>
+<div><dt>Trim, ou gain</dt><dd>Le niveau d'entrée. Il égalise deux morceaux avant de toucher aux faders.</dd></div>
+<div><dt>EQ</dt><dd>Aigus, médiums, basses. L'outil principal pour faire de la place.</dd></div>
+<div><dt>Intro et outro</dt><dd>Passages dépouillés en début et fin de morceau, conçus pour être mélangés.</dd></div>
+<div><dt>Break, montée, drop</dt><dd>Le rythme se retire, la tension grimpe, tout revient.</dd></div>
+</dl></article>
+<article data-id="preparer" data-t="Préparer sa musique">
+<p class="lead">Une grande part du mix se joue avant la soirée. Un morceau bien préparé se cale en quelques secondes.</p>
+<ol class="stp"><li><b>Choisir de bons fichiers</b>WAV, AIFF, ou MP3 en 320 kbit/s. Un fichier très compressé perd ses aigus et son grave sur de grosses enceintes. Achète sur Bandcamp ou Beatport, par exemple.</li><li><b>Lancer l'analyse</b>rekordbox calcule le BPM, la tonalité et la grille de temps. Fais-le chez toi, pas pendant le set.</li><li><b>Vérifier la grille</b>Les traits doivent tomber pile sur les kicks, au début comme à la fin du morceau. Une grille fausse rend SYNC faux.</li><li><b>Poser quatre hot cues</b>Premier temps de l'intro, entrée de la basse ou de la voix, drop principal, début de l'outro. Garde toujours le même ordre et les mêmes couleurs.</li><li><b>Ranger par usage</b>Des listes par énergie (ouverture, montée, sommet, fin) aident plus qu'un classement par artiste.</li><li><b>Noter les mariages qui marchent</b>Quand deux morceaux s'enchaînent bien, écris-le. Dix enchaînements sûrs font déjà la moitié d'une heure de set.</li></ol>
+<p class="tip"><b>Combien de morceaux ?</b> Compte 15 à 20 titres par heure de set, et emporte le double pour pouvoir t'adapter à la salle.</p></article>
+<article data-id="casque" data-t="Casque et niveaux">
+<p class="lead">Le casque te fait entendre la suite avant tout le monde. Les niveaux évitent que la suite explose les oreilles de tout le monde.</p>
+<h3>Se servir du casque</h3><ol class="stp"><li><b>Active le CUE casque de B</b>Laisse son fader fermé. Toi seul entends B.</li><li><b>Garde une oreille dehors</b>Casque sur une oreille pour B, l'autre libre pour A dans la salle. C'est ainsi que tu compares les deux rythmes.</li><li><b>Dose HEADPHONES MIX</b>Ce bouton mélange B et le son général dans le casque. Utile quand l'enceinte est loin et que le son arrive en retard.</li><li><b>Coupe le CUE après l'entrée</b>Une fois B dans la salle, prépare déjà le suivant sur A.</li></ol>
+<h3>Régler les niveaux dans l'ordre</h3><ol class="stp"><li><b>EQ au centre</b>Sinon tu règles un son déformé.</li><li><b>TRIM</b>Joue le passage le plus fort du morceau et monte jusqu'au vert, avec un peu d'orange sur les pointes.</li><li><b>Fader de voie en haut</b>Il sert au dosage pendant le mix, pas à compenser un morceau trop faible.</li><li><b>MASTER</b>Il fixe le volume général. Si ça sature, baisse le TRIM d'abord.</li></ol>
+<p class="tip"><b>Protège tes oreilles.</b> En cabine, baisse le casque dès que tu ne t'en sers plus et porte des bouchons filtrants. Un sifflement après la soirée est un signal d'alerte.</p></article>
+<article data-id="caler" data-t="Caler à l'oreille">
+<p class="lead">Caler, c'est régler deux choses dans cet ordre : la vitesse, puis la position. Si tu inverses, tout se décale à nouveau.</p>
+<ol class="stp"><li><b>Pars ensemble</b>Lance B sur le 1 de A. Les premières secondes, les kicks se superposent.</li><li><b>Écoute dans quel sens ça glisse</b>Quand les kicks se dédoublent, B prend de l'avance ou du retard.</li><li><b>Pousse ou freine au jog</b>Si freiner B recolle les kicks, B va trop vite. Si le pousser les recolle, B est trop lent.</li><li><b>Corrige le tempo</b>Un petit coup de slider dans le même sens que ton geste. Vers toi pour accélérer, vers le haut pour ralentir.</li><li><b>Recommence, en plus petit</b>Le glissement doit prendre 5 secondes, puis 20, puis une minute. À ce stade, c'est mixable.</li></ol>
+<div class="g2"><p><b>Tu n'entends pas qui est en avance ?</b> Écoute les caisses claires ou les claps, plus nets que les kicks.</p><p><b>Ça sonne creux ou métallique ?</b> C'est bon signe : les deux kicks sont à quelques millisecondes l'un de l'autre.</p></div>
+<p style="margin-top:24px"><a class="btn y" href="#studio-tempo">Essayer au studio</a></p></article>
+<article data-id="egaliseur" data-t="L'égaliseur">
+<p class="lead">Deux morceaux complets ne tiennent pas l'un sur l'autre. L'EQ retire à l'un ce que l'autre apporte.</p>
+<table class="stack"><thead><tr><th>Bouton</th><th>Ce qu'on y trouve</th><th>Pendant le mix</th></tr></thead><tbody><tr><td>LOW, les graves</td><td>Kick et basse</td><td>Un seul morceau à la fois. C'est la règle la plus importante du mix</td></tr><tr><td>MID, les médiums</td><td>Voix, synthés, guitares</td><td>Baisse d'un quart celui dont la mélodie gêne</td></tr><tr><td>HI, les aigus</td><td>Charleys, cymbales, souffle des voix</td><td>Fais entrer B un peu en dessous, puis remonte</td></tr></tbody></table>
+<div class="g2" style="margin-top:22px"><p><b>Retire plutôt que d'ajouter.</b> Au-dessus du centre, tu montes le niveau et tu risques la saturation.</p><p><b>Remets au centre.</b> Après chaque transition, vérifie que les trois boutons du morceau qui joue sont à midi.</p></div>
+<p style="margin-top:24px"><a class="btn y" href="#studio-basses">Essayer l'échange de basses</a></p></article>
+<article data-id="premier-mix" data-t="Ton premier mix"><p class="lead">Tout ce qui précède, dans l'ordre. Compte une minute pour la transition, davantage pour la préparer.</p><ol class="stp">
+<li><b>Choisis deux morceaux faciles</b>Même genre, moins de 3 % d'écart de BPM, intro et outro au kick régulier.</li>
+<li><b>Prépare-les</b>Laisse le logiciel les analyser, vérifie que la grille tombe sur les kicks, pose un hot cue sur le premier temps.</li>
+<li><b>Lance A, écoute B au casque</b>Active le CUE casque de B, son fader fermé : la salle n'entend que A.</li>
+<li><b>Règle les niveaux</b>Trim de B jusqu'à la hauteur de A sur les diodes. Vert et un peu d'orange, jamais de rouge.</li>
+<li><b>Égalise les tempos</b>Au slider, à l'oreille ou avec SYNC.</li>
+<li><b>Pars sur le 1</b>Compte la phrase de A et lance B au premier temps de la suivante. Corrige au jog.</li>
+<li><b>Fais entrer B sans ses basses</b>LOW de B à zéro, monte son fader sur 16 à 32 temps.</li>
+<li><b>Échange les basses, puis sors A</b>Au début d'une phrase, LOW de A coupé et LOW de B remis dans le même geste. Baisse ensuite A.</li>
+</ol></article>
+<article data-id="erreurs" data-t="Erreurs fréquentes"><p class="lead">Elles arrivent à tout le monde. Les connaître évite d'y passer des semaines.</p><div class="g2"><p><b>Tout pousser dans le rouge.</b> La distorsion fatigue la salle et ne se rattrape pas en aval. Baisse le trim, monte les enceintes.</p><p><b>Regarder l'écran plus que la piste.</b> Les ondes disent si c'est calé, pas si c'est bon. Mets-toi au casque sur une oreille, la salle sur l'autre.</p><p><b>Mixer trop vite.</b> Laisse un morceau vivre au moins jusqu'à son moment fort, sauf si ton style est au montage rapide.</p><p><b>Jouer une bibliothèque inconnue.</b> Cinquante morceaux sus par cœur valent mieux que deux mille téléchargés la veille.</p></div></article>
+</section>
+
+<section class="pg" data-id="platine" data-t="Platine" data-d="À quoi sert chaque commande, et ce qui se passe à l'intérieur." hidden>
+<article data-id="commandes" data-t="La FLX4, bouton par bouton"><p class="lead">Touche une zone du schéma ou un nom dans la liste.</p><svg class="flx" viewBox="0 0 960 540" role="group" aria-label="Schéma simplifié de la DDJ-FLX4"></svg><div id="mi" aria-live="polite"></div><div class="pick" id="ml"></div><p class="key">Schéma simplifié : la position exacte des boutons peut varier légèrement.</p></article>
+<article data-id="trajet" data-t="Le trajet du son"><p class="lead">Une platine lit un morceau et change sa vitesse. La table de mixage, au centre, décide de ce que la salle entend.</p><ol class="flow scroll" tabindex="0" aria-label="Trajet du son"><li><b>Morceau</b>fichier ou disque</li><li><b>Platine</b>lecture, tempo, jog</li><li><b>Trim</b>niveau d'entrée</li><li><b>EQ</b>aigus, médiums, basses</li><li><b>CFX</b>filtre ou effet</li><li><b>Fader</b>volume de la voie</li><li><b>Crossfader</b>dosage A / B</li><li><b>Master</b>vers les enceintes</li></ol>
+<p>Le casque se sert avant le fader : c'est ce qui permet de préparer B pendant que la salle écoute A.</p>
+<p>Chaque étape agit sur ce qu'elle reçoit. Si le son sature au TRIM, baisser le fader ne le nettoiera pas : il sera seulement moins fort.</p></article>
+<article data-id="materiel" data-t="Les types de matériel"><p class="lead">Du vinyle au contrôleur, la logique du mix reste la même. Seuls changent le toucher, le poids et le prix.</p><table class="stack"><thead><tr><th>Matériel</th><th>Principe</th><th>Point fort</th><th>Limite</th></tr></thead><tbody>
+<tr><td>Vinyle</td><td>Le plateau entraîne le disque, le pitch règle sa vitesse</td><td>Toucher, scratch, oreille formée à la dure</td><td>Pas d'écran ni de SYNC, disques à transporter</td></tr>
+<tr><td>Lecteurs et table</td><td>Chaque lecteur lit une clé USB, table séparée</td><td>Installation la plus courante en club</td><td>Cher et encombrant</td></tr>
+<tr><td>Contrôleur (FLX4)</td><td>L'ordinateur, la tablette ou le téléphone lit le son ; l'appareil envoie les gestes et intègre la carte son</td><td>Léger, abordable, tout est relié</td><td>Rien ne joue sans le logiciel</td></tr>
+<tr><td>Système autonome</td><td>Lecteurs, table et écran dans un seul boîtier</td><td>Pas d'ordinateur</td><td>Plus lourd et plus cher qu'un contrôleur</td></tr></tbody></table></article>
+<article data-id="reglages" data-t="Réglages de départ"><p class="lead">À vérifier avant chaque set, de haut en bas. Un filtre oublié d'un quart de tour ruine une entrée.</p><ol class="stp"><li><b>EQ et CFX à midi</b>Sur les deux voies.</li><li><b>Faders fermés, crossfader au centre</b>Rien ne part dans la salle par surprise.</li><li><b>SMART FADER et SMART CFX éteints</b>Le temps d'apprendre à faire les gestes toi-même.</li><li><b>Master Tempo activé</b>Dans le logiciel, pour garder la hauteur des voix quand tu changes la vitesse.</li><li><b>Plage de tempo à ±6 %</b>C'est la plus précise. SHIFT + BEAT SYNC pour la changer.</li><li><b>Casque branché, volume bas</b>Monte-le ensuite.</li></ol></article>
+</section>
+
+<section class="pg" data-id="transitions" data-t="Transitions" data-d="Quand passer d'un morceau à l'autre, comment, et ce qu'il vaut mieux éviter." hidden>
+<article data-id="moment" data-t="Le bon moment"><p class="lead">Mixe quand A se vide et que B se remplit.</p><div class="plan"><i class="A">Drop</i><i class="A l">Break</i><i class="A">Drop</i><i class="A l">Outro</i><i class="A l">Fin</i><i class="n"></i><i class="n"></i><i class="n"></i><i class="n"></i><i class="B l">Intro</i><i class="B l">Montée</i><i class="B">Drop</i><span></span><span></span><span>Prépare B au casque</span><span><b>Lance B</b>, basses coupées</span><span><b>Échange les basses</b> au premier temps</span><span>B est seul</span></div>
+<p>Chaque bloc vaut 32 temps. Le mix commence au premier temps de l'outro et dure deux phrases. Si l'outro est trop courte, boucle ses 8 ou 16 derniers temps. Si tu as raté le début de phrase, attends la suivante : une entrée 15 secondes plus tard passe inaperçue, une entrée au milieu s'entend.</p>
+</article>
+<article data-id="calees" data-t="Avec calage"><p class="lead">Les deux morceaux jouent ensemble. Il faut des tempos proches.</p><div class="pick" id="k1"></div><div id="t1"></div></article>
+<article data-id="sans-calage" data-t="Sans calage"><p class="lead">Quand les BPM ne s'accordent pas, les rythmes ne se superposent jamais. Couvre la coupure, ou assume-la.</p><div class="pick" id="k2"></div><div id="t2"></div></article>
+<article data-id="pieges" data-t="Ce qui ne marche pas"><p class="lead">Huit causes expliquent la plupart des transitions ratées.</p><div class="no">
+<div><h4>Deux basses en même temps</h4><p>Elles s'additionnent ou s'annulent selon leur phase : le grave devient boueux et saturé. Une seule basse à la fois.</p></div>
+<div><h4>Deux voix superposées</h4><p>L'oreille cherche à comprendre les deux et n'en suit aucune. Fais entrer B sur un passage instrumental.</p></div>
+<div><h4>Une entrée hors phrase</h4><p>Tout est calé au temps près, mais le drop de B tombe au milieu d'un couplet de A. On sent l'erreur sans savoir la nommer.</p></div>
+<div><h4>Le long fondu entre deux grooves</h4><p>Un kick droit et un rythme syncopé, même à BPM égal, donnent un galop. Raccourcis à 4 ou 8 temps.</p></div>
+<div><h4>Le tempo bougé sous une voix</h4><p>C'est là que l'oreille repère le mieux une variation. Bouge pendant une partie de batterie, lentement.</p></div>
+<div><h4>L'effet à chaque passage</h4><p>Un écho surprend une fois. Au cinquième, il annonce la transition et la gâche.</p></div>
+<div><h4>Le trou d'énergie</h4><p>Couper un drop pour une intro de deux minutes vide la piste. Entre dans B plus loin avec un hot cue.</p></div>
+<div><h4>Les tonalités qui frottent</h4><p>Deux mélodies éloignées sonnent faux même parfaitement calées. Mixe sur les percussions ou change de morceau.</p></div>
+</div></article>
+</section>
+
+<section class="pg" data-id="bpm" data-t="BPM et tonalité" data-d="Mesurer un écart, le franchir, et savoir quand renoncer." hidden>
+<article data-id="calculateur" data-t="Calculateur d'écart"><p class="lead">Ce qui compte n'est pas l'écart en BPM mais en pourcentage. Quatre BPM d'écart, c'est 3 % en house et presque 6 % sur un reggae à 70.</p>
+<div class="calc"><div class="f"><label for="ca">BPM de A, qui joue<input id="ca" type="number" inputmode="decimal" min="40" max="220" step="any" value="124"></label><label for="cb">BPM de B, qui entre<input id="cb" type="number" inputmode="decimal" min="40" max="220" step="any" value="128"></label>
+<div class="pre" id="pre"></div></div>
+<div id="big"></div><div id="bigl">à appliquer sur B pour rejoindre A</div>
+<div class="zone"><span style="background:#8fe0b0">0 à 3 % invisible</span><span style="background:#ffd21f">3 à 6 % propre</span><span style="background:#ff9f5a">6 à 10 % ça s'entend</span><span style="background:#ff705a">au-delà, change de méthode</span><i id="mk"></i></div>
+<p id="vd" aria-live="polite"></p><p id="dt"></p></div>
+<p class="key">Seuils de pratique, pas des lois : une voix trahit l'étirement plus tôt qu'une boucle de batterie.</p>
+</article>
+<article data-id="derive" data-t="Pourquoi ça se décale"><p>À 128 contre 127 BPM, chaque temps de B arrive 3,7 millisecondes trop tard. Rien d'audible au début, mais le retard s'additionne :</p>
+<div class="dr"><div>4 temps<i style="width:3%"></i></div><div>32 temps<i style="width:25%">118 ms</i></div><div>64 temps<i style="width:50%">236 ms</i></div><div>127 temps<i style="width:100%">un temps entier, en une minute</i></div></div>
+<p>Dès quelques dizaines de millisecondes, les deux kicks se dédoublent et l'on entend un galop. C'est pour cela qu'on règle le tempo d'abord, puis la phase.</p>
+</article>
+<article data-id="limites" data-t="Quand l'écart est trop grand"><p class="lead">Passé une dizaine de pour cent, étirer un morceau l'abîme. Quatre raisons à cela.</p><div class="g2">
+<p><b>La hauteur suit la vitesse.</b> Sans Master Tempo, accélérer de 6 % monte le morceau d'un demi-ton. Amener une house de 124 à 174 BPM demande 40 %, soit presque six demi-tons : la voix devient un dessin animé.</p>
+<p><b>Le Master Tempo a ses limites.</b> Il garde la hauteur en découpant et recollant le son. Au-delà d'une dizaine de pour cent, les attaques bavent, les voix deviennent métalliques et le kick perd son impact.</p>
+<p><b>Le groove se casse.</b> Un morceau est écrit pour sa vitesse. Trop vite, la syncope devient nerveuse ; trop lent, les silences entre les coups deviennent des trous.</p>
+<p><b>Le corps le remarque.</b> Les gens dansent sur la pulsation. Un saut de tempo leur demande de changer de pas, et beaucoup en profitent pour aller au bar.</p></div>
+<p style="margin-top:24px"><a class="btn y" href="#studio-limite">Entendre la limite au studio</a></p></article>
+<article data-id="franchir" data-t="Franchir l'écart"><ol class="stp">
+<li><b>Se retrouver au milieu</b>A à 122, B à 128 : joue les deux à 125. Chacun bouge de 2 % au lieu de 5.</li>
+<li><b>Monter par étapes</b>Un ou deux BPM par morceau, en ramenant doucement le tempo une fois B seul.</li>
+<li><b>Utiliser le double</b>87 et 174, 70 et 140 : un temps de l'un vaut deux temps de l'autre. La grille colle parfaitement.</li>
+<li><b>Passer par un genre pont</b>Un morceau au tempo intermédiaire qui partage quelque chose avec les deux côtés.</li>
+<li><b>Couper le rythme</b>Break sans batterie, écho ou silence : sans pulsation, l'oreille perd sa référence et accepte un nouveau tempo.</li></ol>
+<h4 style="margin-top:28px">Exemple : aller de 100 à 128 BPM en sept morceaux</h4>
+<ul class="path scroll" id="path" tabindex="0" aria-label="Montée de tempo"></ul>
+<p>Chaque marche reste sous 6 %. En set, prévois 25 à 30 minutes pour ce trajet.</p>
+</article>
+<article data-id="sync" data-t="SYNC, triche ou outil"><p>Un outil. Il libère les mains pour l'EQ, les effets et le choix du morceau suivant. Mais il suit la grille du logiciel : si l'analyse se trompe, ou si le batteur joue sans métronome, SYNC décale tout avec assurance. Apprends donc à caler à l'oreille, dix minutes par séance, pour savoir réparer.</p>
+</article>
+<article data-id="tonalite" data-t="La tonalité"><div class="wh"><svg id="cam" viewBox="0 0 400 400" role="group" aria-label="Roue Camelot : choisis une tonalité"></svg>
+<div>
+<p>Quand deux mélodies jouent ensemble, leurs notes doivent s'accorder. La roue Camelot évite le solfège : touche une case, les cases noires sont celles qui s'enchaînent bien.</p>
+<div id="kn" aria-live="polite"></div><p id="kt" style="font-size:18px"></p>
+<p>Un cran de côté glisse en douceur. Changer de lettre passe du mineur (A) au majeur (B) et éclaire l'ambiance. Un saut de +2 crans donne un coup d'énergie, à faire en transition courte.</p>
+<p>La règle s'oublie sans risque quand un des deux morceaux n'a que des percussions, ou quand rien ne se superpose.</p></div>
+</div></article>
+</section>
+
+<section class="pg" data-id="genres" data-t="Genres" data-d="Ce qui s'enchaîne bien, ce qui coince, et la raison." hidden>
+<article data-id="mariages" data-t="Trouver un mariage"><p class="lead">Deux genres se marient quand ils partagent au moins deux choses sur trois : le tempo, la pulsation du kick, et l'histoire. Choisis un genre.</p><div class="pick" id="gp"></div><div class="res" id="gr"></div></article>
+<article data-id="tempos" data-t="Les BPM par genre"><p class="lead">Plus deux barres se recouvrent, plus le calage est facile.</p><div class="gb" id="gb"></div>
+<p class="key"><b style="color:var(--a)">Rouge</b> : kick régulier à chaque temps, facile à superposer. <b style="color:var(--b)">Bleu</b> : rythme syncopé, plus délicat. Plages usuelles, variables selon les sources et les morceaux.</p>
+</article>
+</section>
+
+<section class="pg" data-id="histoire" data-t="Histoire" data-d="À chaque époque, une machine a changé un geste." hidden></section>
+<section class="pg" data-id="sources" data-t="Sources" data-d="D'où viennent les dates, les caractéristiques et les BPM." data-off hidden><article data-id="liste" data-t="Liste des sources"><p>Dates, caractéristiques de la platine et plages de BPM vérifiées en décembre 2026. Les conseils de mix et les seuils de confort relèvent de la pratique : ton oreille a le dernier mot.</p>
+<ul>
+<li><a href="https://www.pioneerdj.com/-/media/pioneerdj/software-info/controller/ddj-flx4/ddj-flx4_hardwarediagram_rekordbox_e1.pdf">Pioneer DJ, schéma des commandes de la DDJ-FLX4</a></li>
+<li><a href="https://www.pioneerdj.com/it-it/product/controller/ddj-flx4/">Pioneer DJ, fiche DDJ-FLX4</a></li>
+<li><a href="https://www.digitaldjtips.com/?p=2799589">Digital DJ Tips, plages de tempo de la FLX4</a></li>
+<li><a href="https://alphatheta.com/en/our-story/">AlphaTheta, histoire de la marque</a></li>
+<li><a href="https://blog.pioneerdj.com/?p=4876">Pioneer DJ, quinze ans de rekordbox</a></li>
+<li><a href="https://mixmag.net/read/alphatheta-announces-next-generation-cdj-3000x-news">Mixmag, annonce du CDJ-3000X</a></li>
+<li><a href="https://en.wikipedia.org/wiki/History_of_DJing">Wikipédia, History of DJing</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Francis_Grasso">Wikipédia, Francis Grasso</a></li>
+<li><a href="https://blog.oup.com/2012/05/twelve-crucial-moments-in-hip-hop-dj-history/">Oxford University Press, douze moments du DJing hip-hop</a></li>
+<li><a href="https://www.bax-shop.co.uk/blog/dj-gear/the-evolution-of-dj-gear/">Bax Music, évolution du matériel</a></li>
+<li><a href="https://digitaldjpool.com/blog/dj-bpm-guide/">Digital DJ Pool, BPM par genre</a></li>
+<li><a href="https://audio.com/blog/bpm-by-genre">Audio.com, BPM par genre</a></li>
+<li><a href="https://tunebat.com/Info/Losing-It-Radio-Edit-FISHER/2KXwJZv1pRQFQ95Kj60jBN">Tunebat, BPM de Losing It</a></li><li><a href="https://tunebat.com/Info/Flash-Light-Parliament/2Lym1kw7QGFR4mXaWztNcE">Tunebat, BPM de Flash Light</a></li><li><a href="https://www.mixgraph.io/artists/jeff-mills">Mixgraph, BPM de The Bells</a></li><li><a href="https://www.mixgraph.io/tracks/stardust-music-sounds-better-with-you">Mixgraph, BPM de Music Sounds Better with You</a></li><li><a href="https://cs.uwaterloo.ca/~dtompkin/music/list/Best12.html">Base musicale de Dave Tompkins, BPM disco</a></li><li><a href="https://www.karaoke-version.com/mp3-backingtrack/aretha-franklin/rock-steady.html">Karaoke Version, tempo de Rock Steady</a></li><li><a href="https://www.karaoke-version.com/mp3-backingtrack/stevie-wonder/signed-sealed-delivered-i-m-yours.html">Karaoke Version, tempo de Signed, Sealed, Delivered</a></li><li><a href="https://acousticbrainz.org/5388a4e4-5893-4bd4-8022-31a0022f0923?n=1">AcousticBrainz, tempo de Can You Feel It</a></li><li><a href="https://acousticbrainz.org/505bb1c5-47e8-421f-8284-2754205f3a2d?n=8">AcousticBrainz, tempo de Jungle Boogie</a></li></ul></article></section>
+</main>
+<footer class="pad" style="background:var(--k);color:#fff;padding-block:22px"><div class="in" style="display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px"><a href="#accueil">Accueil</a><a href="#studio">S'entraîner</a><a href="#sources-liste">Sources</a></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),fr=(n,d=1)=>n.toFixed(d).replace('.',','),all=(s,r=document)=>[...r.querySelectorAll(s)];
+all('.stack').forEach(t=>{const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])});
+$('cnt').innerHTML='<i></i>'.repeat(32);
+$('ru').innerHTML=[['Intro',25,'Batterie seule. Fais entrer ce morceau ici, sous l\'outro du précédent.'],['Groove',60,'La basse arrive. Le précédent doit déjà avoir perdu la sienne.'],['Montée',75,'La tension grimpe. Ne touche à rien, ou prépare une coupe au drop.'],['Drop',100,'Le moment fort. Laisse-le vivre.'],['Break',35,'Plus de kick. Bon endroit pour changer de tempo ou sortir par un écho.'],['Second drop',100,'Dernier sommet. Cale le suivant au casque.'],['Outro',25,'Le morceau se vide. Lance le suivant au premier temps.']].map(([n,w,t])=>`<div><b>${n}</b><span><i style="width:${w}%"></i></span><p>${t}</p></div>`).join('');
+
+/* Histoire : [date, texte, date clé] */
+const H=[['La voix et le disque',[['1909','Ray Newby, 16 ans, dit avoir passé des disques sur un petit émetteur en Californie. Souvent cité comme premier DJ de radio.'],['1935','Le chroniqueur Walter Winchell parle de « disc jockey » à propos de l\'animateur Martin Block.'],['1947','Le Whisky à Gogo ouvre à Paris, considéré comme la première discothèque commerciale.'],['1953','Régine y remplace le juke-box par deux platines : plus de silence entre les titres.',1],['Années 50','En Jamaïque, les sound systems font du DJ, de l\'animateur et des enceintes un spectacle de rue.']]],
+['Le mix devient un art',[['1969','À New York, Francis Grasso popularise le calage : deux disques au même tempo, fondus longuement.',1],['1972','Technics sort la SL-1200, à entraînement direct. Certaines sources donnent 1974.'],['1973','Le 11 août, dans le Bronx, Kool Herc prolonge les breaks avec deux copies du même disque. Le hip-hop y situe sa naissance.',1],['v. 1975','Grand Wizzard Theodore invente le scratch, entre 1975 et 1977 selon les récits.'],['1979','La SL-1200 MK2 s\'impose comme platine de club pour des décennies.']]],
+['House, techno et CD',[['Années 80','La house naît à Chicago, la techno à Détroit : une musique écrite pour être mixée, avec intros et outros.',1],['1994','Pioneer lance le CDJ-500, un lecteur CD pensé pour les DJ.'],['2001','Le CDJ-1000 et son grand jog rendent le CD crédible face au vinyle.',1],['2002','Final Scratch pilote des fichiers numériques avec un vinyle codé.']]],
+['Fichiers, écrans, cloud',[['2009','CDJ-2000 et rekordbox : on prépare son set chez soi, on vient avec une clé USB.',1],['2010','Panasonic arrête la SL-1200. Elle reviendra en 2016.'],['2012','Le DDJ-SX installe le contrôleur tout-en-un comme vraie alternative.'],['v. 2020','La séparation en direct (voix, batterie, basse) arrive dans les logiciels.',1],['2022','La DDJ-FLX4 met les fondus assistés à la portée des débutants.'],['2024','La société derrière Pioneer DJ lance sa propre marque, AlphaTheta.'],['2025','Le CDJ-3000X intègre le Wi-Fi et l\'accès au cloud.']]]];
+
+
+/* Transitions : nom, durée, volume A, volume B, basses A, basses B, quand, réussit si, rate si, geste FLX4 */
+const T1=[['Fondu long','32 à 64 temps, niveau moyen',[[0,1],[55,1],[100,0]],[[0,0],[45,1],[100,1]],[[0,55]],[[55,100]],'House, techno, trance, sur outro et intro.','les tempos sont proches et les passages dépouillés.','il y a une voix ou une mélodie de chaque côté.','Faders de voie, crossfader au centre.'],
+['Échange de basses','1 temps, niveau facile',[[0,1],[70,1],[100,0]],[[0,.7],[50,1],[100,1]],[[0,50]],[[50,100]],'Dans presque toutes les transitions calées.','le geste tombe pile au début d\'une phrase.','les deux LOW restent ouverts, même deux mesures.','LOW de A à zéro et LOW de B à midi, à deux mains.'],
+['Filtre','16 à 32 temps, niveau facile',[[0,1],[50,.8],[100,.05]],[[0,.2],[60,1],[100,1]],[[0,35]],[[45,100]],'Morceaux chargés, disco, French touch.','A s\'amincit pendant que B se remplit.','tu laisses le filtre ouvert sur le morceau suivant.','CFX de A vers la droite, puis retour à midi une fois A coupé.'],
+['Changement au drop','Instantané, niveau moyen',[[0,1],[50,1],[50.1,0],[100,0]],[[0,0],[50,0],[50.1,1],[100,1]],[[0,30]],[[50,100]],'Au sommet de la montée de A.','B tombe sur son propre drop, à énergie égale ou supérieure.','le drop de B est plus faible que celui qu\'on attendait.','Hot cue sur le drop de B, crossfader d\'un coup.'],
+['Double drop','16 à 32 temps, niveau difficile',[[0,.7],[40,1],[80,1],[100,0]],[[0,.4],[40,1],[100,1]],[[0,40]],[[40,100]],'Drum and bass, dubstep, bass music.','tonalités compatibles et une seule basse ouverte.','les deux morceaux sont déjà pleins à craquer.','Hot cue 32 temps avant le drop de B, trim un peu baissé.'],
+['Boucle de sortie','8 à 32 temps, niveau moyen',[[0,1],[60,1],[100,0]],[[0,0],[30,.6],[60,1],[100,1]],[[0,55]],[[55,100]],'Outro trop courte ou morceau sans outro.','la boucle ne contient que du rythme.','elle coupe une phrase chantée.','Boucle de 8 temps, réduite à 4, 2, puis 1 pour créer la tension.'],
+['A cappella sur instrumental','32 temps et plus, niveau difficile',[[0,1],[70,1],[100,0]],[[0,0],[25,.9],[100,1]],[[0,65]],[[65,100]],'Créer un moment unique avec un titre connu.','même tonalité, et une seule voix.','la voix séparée par le logiciel laisse des résidus.','Voix isolée dans le logiciel sur B, instrumental de A dessous.']],
+T2=[['Echo out','4 à 8 temps, niveau facile',[[0,1],[45,1],[52,.5],[60,.6],[67,.25],[74,.35],[90,0]],[[0,0],[70,0],[70.1,1],[100,1]],[[0,45]],[[70,100]],'N\'importe quel saut de BPM ou de genre.','A est coupé sur un dernier mot ou un coup fort, et B démarre net.','l\'écho bave sur plusieurs mesures de B.','BEAT FX en Echo sur A, active l\'effet, ferme le fader de A, lance B.'],
+['Coupe sur le 1','Instantané, niveau facile',[[0,1],[50,1],[50.1,0],[100,0]],[[0,0],[50,0],[50.1,1],[100,1]],[[0,50]],[[50,100]],'Hip-hop, variété, sets rapides.','B commence par un son immédiatement reconnaissable.','B démarre par une intro molle.','B en attente sur son hot cue, crossfader sec au premier temps.'],
+['Spinback','1 à 2 secondes, niveau moyen',[[0,1],[45,1],[62,.15],[66,0]],[[0,0],[66,0],[66.1,1],[100,1]],[[0,45]],[[66,100]],'Marquer une rupture nette d\'ambiance.','c\'est rare et suivi d\'un gros départ.','le jog compact est lancé trop mollement.','Main à plat sur le jog, tire en arrière, ferme A avant la fin du mouvement.'],
+['Break sans batterie','16 à 32 temps, niveau moyen',[[0,1],[30,.7],[80,0]],[[0,0],[35,.4],[75,.7],[78,1],[100,1]],[[0,20]],[[78,100]],'Changer de BPM en douceur.','A ou B offre une nappe ou une voix sans percussion.','un shaker discret garde l\'ancien tempo en vie.','A en filtre passe-haut, réverbération, B entre sous la nappe.'],
+['Silence assumé','1 à 4 temps, niveau facile',[[0,1],[45,1],[45.1,0],[100,0]],[[0,0],[58,0],[58.1,1],[100,1]],[[0,45]],[[58,100]],'Avant un très gros titre.','le blanc dure un temps compté, pas une hésitation.','il dépasse deux secondes : on croit à une panne.','PAUSE sur A au dernier temps, PLAY sur B au premier.']];
+const ar=(p,b,h)=>{const l=p[p.length-1];return`M0 ${b}`+p.map(([x,y])=>`L${x} ${(b-y*h).toFixed(1)}`).join('')+(l[0]<100?`L100 ${b-l[1]*h}`:'')+`L100 ${b}Z`};
+const bs=(s,b)=>s.map(([x,e])=>`<rect x="${x}" y="${b-9}" width="${e-x}" height="9"/>`).join('');
+
+
+
+/* Genres : nom, min, max, kick régulier */
+const G=[['Funk',95,115],['Soul',70,120],['Dub, reggae',60,90],['Hip-hop',85,110],['Reggaeton',88,100],['Dancehall, shatta',90,110],['Afrobeats',95,115],['Amapiano',110,115],['Disco',110,130,1],['Afro house',118,124,1],['Deep house',118,124,1],['House',120,128,1],['Tech house',124,130,1],['Techno',125,140,1],['UK garage',130,135],['Trance',130,145,1],['Trap',130,150],['Dubstep',138,142],['Hard techno',140,160,1],['Drum and bass',170,176]];
+G.sort((a,b)=>a[1]-b[1]);$('gb').innerHTML=G.map(([n,a,b,k])=>{const x=v=>(v-60)/1.2,e=x(b)>58;return`<div>${n}<p><i style="--c:var(--${k?'a':'b'});left:${x(a)}%;width:${x(b)-x(a)}%"></i><span style="${e?`right:${100-x(a)}%`:`left:${x(b)}%`}">${a} à ${b}</span></p></div>`}).join('');
+const P1=[['Disco et house','110–128 BPM','La house descend directement du disco : même kick à chaque temps, mêmes basses dansantes, mêmes samples.','Filtre ou échange de basses. Attention aux vieux disques joués sans métronome.'],
+['House et tech house','122–130 BPM','Même structure, même tempo à 2 ou 3 % près.','Fondu long sur 32 à 64 temps. Le mariage idéal pour débuter.'],
+['Deep house et afro house','118–124 BPM','Nappes chaudes et percussions se complètent sans occuper le même espace.','Fondu long, en tonalité compatible.'],
+['Afro house et amapiano','113–120 BPM','Percussions et shakers communs, racines sud-africaines partagées.','4 à 6 % à rattraper. Coupe tôt la basse d\'un côté : le log drum prend toute la place.'],
+['Afrobeats et amapiano','105–114 BPM','Tempos voisins, grooves souples, artistes en commun.','Entre par les percussions, 16 temps suffisent.'],
+['Tech house et techno','126–132 BPM','Même kick droit, l\'ambiance se durcit petit à petit.','Monte d\'un BPM par morceau.'],
+['Techno et trance','132–140 BPM','Même pulsation. La trance apporte la mélodie que la techno retient.','Surveille la tonalité, la trance ne pardonne pas.'],
+['Techno et hard techno','138–145 BPM','Même famille, plus rapide et plus saturée.','Baisse le trim de B : ces morceaux sont souvent plus forts.'],
+['UK garage et house','128–132 BPM','Le garage vient de la house, avec un kick qui saute et du swing.','Transition courte : swing contre kick droit finit par galoper.'],
+['UK garage et dubstep','133–140 BPM','Le dubstep est né du garage londonien.','Échange au drop, une seule basse.'],
+['Hip-hop et funk, soul','90–105 BPM','Le hip-hop a samplé la funk : l\'oreille reconnaît la source.','Coupe sur le 1, ou l\'original juste après le morceau qui le sample.'],
+['Reggaeton et dancehall','90–100 BPM','Le rythme dembow vient tout droit du dancehall jamaïcain.','Coupes rapides ou mix de 8 temps.'],
+['Hip-hop et drum and bass','87 et 174 BPM','Le double exact : la tête bouge à 87, les pieds à 174.','Double le tempo au drop.'],
+['Trap et dubstep','140 BPM','Même tempo, même caisse claire au troisième temps, donc même lenteur ressentie.','Double drop ou changement au drop.'],
+['Reggae et dubstep','70 et 140 BPM','Encore le double, avec la culture sound system en commun.','Écho généreux, il appartient aux deux styles.']],
+P2=[['House et drum and bass','de 124 à 174, +40 %','Trop loin pour étirer, et aucun rapport de moitié.','Break sans batterie, ou passe par le breakbeat puis la jungle.'],
+['Reggaeton et house','de 95 à 126, +33 %','Le tempo diffère et le dembow boite sur un kick droit.','Moombahton vers 108, puis house lente. Sinon, echo out.'],
+['Hip-hop et techno','de 90 à 132, +47 %','Rien de commun : ni tempo, ni pulsation, ni place laissée à la voix.','Silence ou écho, sur un titre fort.'],
+['Amapiano et techno','de 113 à 132, +17 %','L\'un respire, l\'autre avance. L\'énergie change de nature.','Monte par l\'afro house, puis la tech house.'],
+['UK garage et techno','132 contre 132, 0 %','Le BPM est parfait, le groove non : swing contre rigidité.','Coupe franche ou percussions seules, 4 à 8 temps.'],
+['Rock ou soul live et club','Tempo flottant','Le batteur accélère et ralentit : la grille se décale en quelques mesures.','Mets l\'intro en boucle courte, ou coupe sur le 1.'],
+['Ballade et n\'importe quoi de rapide','Sans kick régulier','Aucune pulsation à caler et une chute d\'énergie.','Garde-la pour la fin, ou laisse-la finir avant de repartir.']];
+
+
+
+
+/* Calculateur */
+const calc=()=>{const a=+$('ca').value,b=+$('cb').value;if(!(a>=40&&a<=220&&b>=40&&b<=220)){$('big').textContent='…';$('vd').textContent='Entre deux BPM entre 40 et 220.';$('dt').textContent='';$('mk').style.left='0%';return}
+const o=[[1,''],[2,'double'],[.5,'moitié']].map(([m,n])=>({e:b*m,g:a/(b*m)-1,n})).sort((x,y)=>Math.abs(x.g)-Math.abs(y.g))[0],p=Math.abs(o.g)*100,s=o.g<0?'−':'+';
+$('big').textContent=p<.05?'0 %':s+(p<10?fr(p):Math.round(p))+' %';$('mk').style.left=Math.min(p,16)/16*100+'%';
+const n=o.n==='double'?'B se compte en double : deux temps de B lus comme un seul à '+fr(o.e,0)+' BPM ressentis au double. ':o.n?'B se compte à moitié : '+fr(b,0)+' BPM se ressent aussi comme '+fr(o.e,0)+'. ':'';
+$('vd').textContent=(o.n==='double'?'B se compte en double : '+fr(b,0)+' BPM tombe sur la grille de '+fr(o.e,0)+'. ':n)+(p<=3?'Fondu long sans problème, personne n\'entendra le changement.':p<=6?'Mix calé possible avec le Master Tempo. Évite les voix très exposées.':p<=10?'Faisable sur 8 à 16 temps, surtout sur des percussions. Mieux : rapproche aussi A de quelques pour cent.':'Ne cale pas. Écho, coupe franche, break sans batterie ou morceau pont.');
+const d=Math.abs(a-o.e),st=Math.abs(12*Math.log2(1+o.g));
+$('dt').textContent=(d<.05?'Aucune dérive : règle seulement la phase.':'Sans réglage, un temps entier de décalage en '+(60/d<1?'moins d\'une seconde':Math.round(60/d)+' s')+'. Sans Master Tempo, la hauteur bouge de '+fr(st)+' demi-ton'+(st>=2?'s':'')+'.')+' Plage à choisir sur la FLX4 : '+(p<=6?'±6 %':p<=10?'±10 %':p<=16?'±16 %':'WIDE, à éviter')+'.'};
+$('pre').innerHTML=[[122,128],[87,174],[95,126],[124,174]].map(([a,b])=>`<button data-c="${a},${b}">${a} et ${b}</button>`).join('');
+$('pre').onclick=e=>{const c=e.target.dataset.c;if(c){[$('ca').value,$('cb').value]=c.split(',');calc()}};
+$('ca').oninput=$('cb').oninput=calc;calc();
+window.claude?.hot?.snapshot?.(()=>({a:$('ca').value,b:$('cb').value}));
+window.claude?.hot?.ready?.(d=>{if(d?.a){$('ca').value=d.a;$('cb').value=d.b;calc()}});
+
+/* Roue Camelot */
+const KB=['Si','Fa♯','Ré♭','La♭','Mi♭','Si♭','Fa','Do','Sol','Ré','La','Mi'],KA=['La♭','Mi♭','Si♭','Fa','Do','Sol','Ré','La','Mi','Si','Fa♯','Ré♭'];
+let sel='8A';const pt=(r,d)=>{const t=(d-90)*Math.PI/180;return(200+r*Math.cos(t)).toFixed(1)+' '+(200+r*Math.sin(t)).toFixed(1)};
+const w=n=>(n+11)%12+1,near=k=>{const n=parseInt(k),l=k.slice(-1);return[w(n-1)+l,w(n+1)+l,n+(l==='A'?'B':'A')]};
+const wheel=f=>{const c=near(sel);$('cam').innerHTML=['B','A'].flatMap(l=>[...Array(12)].map((_,i)=>{const n=i+1,k=n+l,o=l==='B'?196:132,r=l==='B'?134:70,x=n*30-15,y=n*30+15,s=k===sel,m=c.includes(k);const [tx,ty]=pt((o+r)/2,n*30).split(' ');
+return`<g data-k="${k}" tabindex="0" role="button" aria-pressed="${s}" aria-label="${k}"><path d="M${pt(o,x)}A${o} ${o} 0 0 1 ${pt(o,y)}L${pt(r,y)}A${r} ${r} 0 0 0 ${pt(r,x)}Z" fill="${s?'#c92c17':m?'#17161a':'#fff0b0'}" stroke="#ffd21f" stroke-width="3"/><text x="${tx}" y="${+ty+5}" fill="${s||m?'#fff':'#17161a'}">${k}</text></g>`})).join('');
+const n=parseInt(sel),mi=sel.endsWith('A');$('kn').textContent=sel+', '+(mi?KA:KB)[n-1]+(mi?' mineur':' majeur');$('kt').textContent='S\'enchaîne avec '+sel+', '+c.join(', ').replace(/, (\S+)$/,' et $1')+'.';if(f)$('cam').querySelector(`[data-k="${sel}"]`).focus()};
+$('cam').onclick=e=>{const g=e.target.closest('g');if(g){sel=g.dataset.k;wheel()}};
+$('cam').onkeydown=e=>{const g=e.target.closest('g');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=g.dataset.k;wheel(1)}};wheel();
+
+
+
+/* Funk à techno : titre, accroche, repères, étapes, astuce, exercice */
+const Y=[
+['funk','Mixer la funk','La funk vit sur le premier temps. Tout le groupe retombe dessus : c\'est aussi là que tu changes de morceau.',['95 à 115 BPM','Le 1 de chaque mesure','Coupe sur le 1, ou fondu de 4 à 8 temps','Batteur sans métronome'],[['Repère le 1','Basse, kick et cuivres y tombent souvent ensemble. Compte à voix haute avant de toucher au crossfader.'],['Mixe court','Basse syncopée et guitare remplissent tout l\'espace. Deux morceaux complets superposés se brouillent vite.'],['Utilise les breaks de batterie','Quelques mesures sans basse ni voix suffisent pour glisser le morceau suivant. Pose un hot cue dessus.'],['Mets une boucle','Pas d\'outro ? Boucle 2 mesures de batterie : la boucle tient un tempo fixe.'],['Garde une main sur le jog','Le tempo respire. Écoute et corrige pendant tout le fondu.']],'Dans rekordbox, choisis l\'analyse « Dynamic » pour les enregistrements joués en direct : la grille suit alors les variations du batteur.','coupe','S\'exercer à la coupe'],
+['soul','Mixer la soul','Ici, la voix commande. On n\'interrompt pas une phrase chantée, et on ne la recouvre pas.',['70 à 120 BPM','2 et 4, souvent au tambourin','Écho sur la fin d\'un mot, ou coupe','Voix presque partout'],[['Cherche les trous','Intro instrumentale, pont, solo, dernières mesures : ce sont tes seules fenêtres.'],['Attends la fin de la phrase','Laisse le chant se terminer, puis lance la suite au 1 suivant.'],['Vérifie la tonalité','Accords riches et voix supportent mal une tonalité étrangère. Reste sur la même case Camelot ou une voisine.'],['Dose les MID','Baisse les médiums du morceau qui entre tant que l\'autre chante.'],['Classe par énergie','Une ballade à 75 et un titre dansant à 118 sont tous deux de la soul. Range-les dans deux listes.']],'La soul rapide, vers 110 à 120, est la meilleure passerelle vers la disco.','echo','S\'exercer à l\'écho'],
+['disco','Mixer la disco','Le kick tombe enfin sur chaque temps. La disco relie naturellement tout ce que tu aimes.',['110 à 130 BPM','Chaque temps, charley ouvert entre deux','Fondu de 16 à 32 temps, échange de basses','Tempo variable et arrangements chargés'],[['Préfère les versions longues','Les maxis 12 pouces ont un break et souvent une fin rythmique. Les versions radio obligent à couper.'],['Vise le break','Basse et cordes s\'effacent, les percussions restent. C\'est l\'entrée idéale du morceau suivant.'],['Échange les basses','La basse disco bouge beaucoup, souvent en octaves. Deux ensemble deviennent illisibles.'],['Filtre les cordes','Tourne CFX vers la droite pour retirer le bas de A, puis baisse son volume avant le refrain de B.'],['Pense aux edits','Un re-edit garde l\'original, cale le tempo et ajoute une intro. Parfait pour débuter.']],'Un disque d\'époque mal calé se rattrape au jog. N\'active SYNC que si la grille est vérifiée du début à la fin.','batteur','Suivre un batteur live'],
+['house','Mixer la house','La house reprend la disco et la rend régulière : c\'est le meilleur terrain pour apprendre les longs mélanges.',['120 à 128 BPM','Chaque temps','Fondu long, 32 à 64 temps','Deux lignes de basse ou deux voix'],[['Pars sur la phrase','Lance B au début de l\'outro de A. Les changements des deux morceaux tomberont ensemble.'],['Entre sans graves','LOW de B à zéro, volume qui monte sur 16 temps.'],['Échange au bon moment','Au début d\'une phrase, LOW de A coupé et LOW de B au centre.'],['Laisse vivre le mélange','Percussions de l\'un, accords de l\'autre : garde les deux 16 ou 32 temps si les tonalités s\'accordent.'],['Sors A en douceur','HI d\'abord, puis volume.']],'Une house construite sur un sample disco se place très bien juste après la disco.','basses','S\'exercer à l\'échange'],
+['techno','Mixer la techno et la tech house','Peu de mélodie, beaucoup de texture. On superpose des couches plus qu\'on n\'enchaîne des titres.',['Tech house 124 à 130, techno 125 à 140','Chaque temps, sans relâche','Superposition longue, jusqu\'à 64 temps et plus','Deux kicks puissants, son saturé'],[['Règle les niveaux avant tout','Les kicks techno sont très forts. Baisse un peu les deux TRIM avant de superposer.'],['Un seul kick à la fois','Coupe LOW sur B, garde ses charleys et ses textures.'],['Joue avec l\'EQ','Pendant un long mélange, l\'EQ devient ton instrument : retire, remets, par phrases de 16 temps.'],['Retire le kick 4 ou 8 temps','Coupe LOW partout juste avant un début de phrase, puis remets-le. L\'effet est immédiat.'],['Monte lentement','Un BPM par morceau suffit pour durcir un set sans que personne ne le remarque.']],'La tech house est le pont : le groove de la house, la sécheresse de la techno.','filtre','S\'exercer au filtre'],
+['itineraire','De la funk à la techno','De 100 à 132 BPM, il y a 32 % d\'écart. En une transition, il faut couper. En neuf morceaux, on peut tout caler.',null,[['100 à 108 : funk','Coupes sur le 1 et boucles de batterie. Installe le groove.'],['108 à 114 : soul rapide et disco-funk','Le kick devient plus régulier. Premiers fondus de 8 temps.'],['114 à 120 : disco','Mélanges sur les breaks. La salle danse déjà sur un kick à chaque temps.'],['120 à 124 : house à samples disco','Même famille sonore, tempo stable. Les fondus passent à 32 temps.'],['124 à 128 : tech house','La mélodie s\'efface, la basse roule.'],['128 à 132 : techno','Reste sur les percussions pendant le mélange, garde le premier vrai drop pour toi.']],'Pour revenir de la techno à la funk, ne redescends pas marche par marche : fais un écho ou un silence, puis lance un titre très connu.','libre','Essayer ce trajet au studio']];
+document.querySelector('[data-id=style]').innerHTML=Y.map(([id,t,l,q,st,tp,x,xb])=>`<article data-id="${id}" data-t="${t}"><p class="lead">${l}</p>${q?`<div class="fx4">${['Tempo','Où ça tape','Transition de base','Piège principal'].map((n,i)=>`<div><b>${n}</b><span>${q[i]}</span></div>`).join('')}</div>`:`<ul class="path scroll" tabindex="0" aria-label="Montée de tempo">${[[100,'funk'],[104,'funk'],[108,'funk'],[112,'soul rapide'],[116,'disco'],[120,'disco'],[124,'house'],[128,'tech house'],[132,'techno']].map(([b,g])=>`<li><b>${b}</b>${g}</li>`).join('')}</ul>`}<ol class="stp">${st.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol><p class="tip"><b>À retenir :</b> ${tp}</p><p style="margin-top:22px"><a class="btn y" href="#studio-${x}">${xb}</a></p></article>`).join('');
+/* Vrais titres : genre, artiste, titre, BPM, vidéo, à travailler */
+const V=[['Funk','Aretha Franklin','Rock Steady',105,'F_JT8b9Bpos','Basse et batterie très en avant. Repère les passages sans voix.'],
+['Funk','Kool & the Gang','Jungle Boogie',106,'QGKiC2suCHQ','Riff court et répété : parfait pour s\'entraîner à la coupe sur le 1.'],
+['Funk','Parliament','Flash Light (maxi)',106,'lDrCPAE5kcQ','Version longue. Même tempo que Jungle Boogie : premier duo à caler.'],
+['Soul','Stevie Wonder','Signed, Sealed, Delivered',109,'6To0fvX_wFA','Voix presque continue. Trouve la fenêtre avant d\'entrer.'],
+['Disco','Chic','Good Times (maxi)',111,'PP_JBPGkd-Y','Long break de basse et batterie : l\'endroit rêvé pour mixer.'],
+['House','Mr. Fingers','Can You Feel It',114,'DrxPFBEr5Bo','House lente et instrumentale. Suit très bien Good Times.'],
+['House','Stardust','Music Sounds Better with You',124,'FQlAEiCb8m0','Boucle disco filtrée : écoute comment le filtre crée la tension.'],
+['Tech house','Fisher','Losing It',125,'y902FSus0fI','Structure claire, montée puis drop. Idéal pour compter les phrases.'],
+['Disco','Donna Summer','I Feel Love (maxi)',127,'YCFXDbjZ6Zk','Tout au synthétiseur : le pont direct entre disco et techno.'],
+['Techno','Jeff Mills','The Bells',138,'VEaVhHxDIzY','Motif unique et kick constant. Travaille les longues superpositions.']];
+document.querySelector('[data-id=style]').insertAdjacentHTML('beforeend',`<article data-id="titres" data-t="Vrais titres à écouter"><p class="lead">Dix classiques, du plus lent au plus rapide. Écoute-les sur YouTube en comptant les phrases, puis charge tes propres fichiers au studio.</p><div class="trs">${V.map(v=>`<div><h4>${v[1]}, ${v[2]}</h4><span><a class="btn" style="background:#c92c17" href="https://www.youtube.com/watch?v=${v[4]}" target="_blank" rel="noopener" aria-label="Écouter ${v[2]} sur YouTube">YouTube</a></span><p><b>${v[3]} BPM environ, ${v[0].toLowerCase()}.</b> ${v[5]}</p></div>`).join('')}</div><h3>Les mixer pour de vrai</h3><ol class="stp"><li><b>Procure-toi le fichier</b>Achète-le, par exemple sur Qobuz, Bandcamp, Beatport ou l'iTunes Store. Un titre d'Apple Music en abonnement est protégé et ne se chargera pas.</li><li><b>Charge-le au studio</b>Bouton « Charger mon morceau » sous le menu de la platine. Il reste sur ton appareil.</li><li><b>Vérifie le BPM et le 1</b>Le site les estime. Corrige avec TAP, ÷2, ×2 et « Le 1 est ici ».</li></ol><p class="tip"><b>Pourquoi pas YouTube sur les platines ?</b> YouTube ne donne pas accès au son lui-même : ni égaliseur, ni filtre, ni calage précis. Les liens servent donc à écouter, tes fichiers à mixer.</p><p style="margin-top:22px"><a class="btn y" href="#studio-libre">Ouvrir le studio</a></p></article>`);
+/* Exemple de montée, leçon Franchir l'écart */
+$('path').innerHTML=[[100,'funk'],[105,'funk'],[110,'soul rapide'],[115,'disco'],[120,'disco'],[124,'house'],[128,'tech house']].map(([b,g])=>`<li><b>${b}</b>${g}</li>`).join('');
+
+/* Histoire : une leçon par époque */
+document.querySelector('[data-id=histoire]').innerHTML=H.map(([t,l],i)=>`<article data-id="${['radio','naissance','club','numerique'][i]}" data-t="${t}"><div class="tl"><div>${l.map(([d,x,k])=>`<div><b class="${k?'k':''}">${d}</b><span>${x}</span></div>`).join('')}</div></div><p class="key" style="margin-top:14px">En rouge, les dates qui ont le plus changé la façon de mixer.</p></article>`).join('');
+
+/* Transitions : une à la fois */
+const TX={'Échange de basses':'basses','Filtre':'filtre','Echo out':'echo'};
+const picker=(list,kid,tid)=>{const show=i=>{all('button',$(kid)).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));const t=list[i];$(tid).innerHTML=`<div class="td"><div><svg viewBox="0 0 100 96" preserveAspectRatio="none" role="img" aria-label="Volumes : ${t[0]}"><g fill="var(--a)"><path opacity=".45" d="${ar(t[2],46,40)}"/>${bs(t[4],46)}</g><g fill="var(--b)"><path opacity=".45" d="${ar(t[3],92,40)}"/>${bs(t[5],92)}</g></svg><p class="key" style="margin-top:8px">A en rouge, B en bleu. La hauteur montre le volume, la bande pleine en bas montre les basses.</p></div><div><h3>${t[0]}</h3><p class="key">${t[1]}</p><p>${t[6]}</p><p><b>Ça marche si</b> ${t[7]}</p><p><b>Ça rate si</b> ${t[8]}</p><p><b>Sur la FLX4 :</b> ${t[9]}</p>${TX[t[0]]?`<a class="btn y" href="#studio-${TX[t[0]]}">Essayer au studio</a>`:''}</div></div>`};
+$(kid).innerHTML=list.map(t=>`<button>${t[0]}</button>`).join('');$(kid).onclick=e=>{const i=all('button',$(kid)).indexOf(e.target);if(i>=0)show(i)};show(0)};
+picker(T1,'k1','t1');picker(T2,'k2','t2');
+
+/* Genres : filtre */
+const GN=['Funk','Soul','Disco','House','Tech house','Techno','Hard techno','Deep house','Afro house','Trance','UK garage','Hip-hop','Dubstep','Drum and bass','Amapiano','Afrobeats','Trap','Reggaeton','Dancehall','Reggae'];
+P1.unshift(['Funk et soul','90–115 BPM','Mêmes musiciens, mêmes studios, mêmes grooves : la frontière est souvent floue.','Coupe sur le 1 ou fondu de 4 à 8 temps. Jamais deux voix.'],
+['Funk et disco','108–116 BPM','La disco régularise le groove de la funk avec un kick à chaque temps.','Entre sur un break de batterie. Choisis une funk rapide et une disco lente.'],
+['Soul et disco','110–120 BPM','Cordes, chœurs et chant communs. La disco prolonge la soul dansante.','Attends la fin de la phrase chantée, puis échange les basses.'],
+['Disco et tech house','122–126 BPM','Kick identique. La basse sèche de la tech house laisse de la place aux cordes.','Garde les cordes de la disco au filtre au-dessus du nouveau kick.'],
+['House et techno','125–130 BPM','Kick à chaque temps, structures en phrases de 32 temps, tempos qui se touchent.','Fondu long, un seul kick à la fois. Passe par une house peu chantée.']);
+P2.unshift(['Funk et house','de 105 à 122, +16 %','Trop d\'écart, et la batterie funk respire quand la house est fixe.','Passe par la disco, ou prends une house qui sample la funk. Sinon, coupe franche.'],
+['Funk et techno','de 100 à 132, +32 %','Ni le tempo, ni la syncope, ni l\'espace laissé aux instruments ne correspondent.','Echo out, puis départ net. Ou neuf morceaux de montée.'],
+['Disco et techno','de 118 à 132, +12 %','Le kick concorde, mais l\'écart abîme les cordes et les voix.','House puis tech house entre les deux, ou un edit disco déjà accéléré.'],
+['Soul et house','Tempo flottant','Voix en continu et batteur sans métronome face à une grille fixe.','Boucle un passage instrumental, ou utilise un remix house du titre.']);
+P1.splice(P1.findIndex(p=>p[0]==='Hip-hop et funk, soul'),0);
+const has=(p,g)=>p[0].toLowerCase().split(/ et | ou |, /).some(x=>x.trim().replace(' live','')===g.toLowerCase());
+const gshow=g=>{all('button',$('gp')).forEach(b=>b.setAttribute('aria-pressed',b.textContent===g));const f=l=>l.filter(p=>has(p,g));$('gr').innerHTML=f(P1).map(p=>[p,1]).concat(f(P2).map(p=>[p,0])).map(([p,o])=>`<div><h4>${p[0]}<span class="${o?'':'x'}">${o?'Ça marche':'Difficile'}</span><small>${p[1]}</small></h4><p>${p[2]}</p><p><b>${o?'Comment faire :':'La sortie :'}</b> ${p[3]}</p></div>`).join('')};
+$('gp').innerHTML=GN.map(g=>`<button>${g}</button>`).join('');$('gp').onclick=e=>{if(e.target.tagName==='BUTTON')gshow(e.target.textContent)};gshow('Funk');
+
+/* Schéma FLX4 */
+const M={play:['PLAY et CUE','PLAY lance et met en pause. CUE ramène au repère de départ et arrête la lecture.','Pose le CUE sur le premier kick, attends le 1 de A, puis appuie sur PLAY.','Appuyer sur CUE en pleine lecture coupe le son.'],
+jog:['Jog','Le bord pousse ou freine le morceau un instant. Le dessus sert à scratcher.','Pour recoller deux kicks qui se décalent.','Touche le bord, pas le dessus, quand le morceau est dans la salle.'],
+tempo:['Slider TEMPO','Change la vitesse du morceau. Vers toi il accélère, vers le haut il ralentit. Plage de ±6 % par défaut dans rekordbox.','Avant de lancer B, pour rejoindre le BPM de A.','Un grand geste pendant que la salle écoute s\'entend tout de suite.'],
+sync:['BEAT SYNC','Aligne le tempo et les temps sur l\'autre platine. Avec SHIFT, change la plage du slider : ±6, ±10, ±16 % ou WIDE.','Quand la grille du morceau est juste et que tu veux garder les mains libres.','Il cale les temps, pas les phrases : à toi de partir au bon moment.'],
+loop:['Boucles et repères','IN et OUT délimitent une boucle. Les flèches la divisent ou la doublent, ou rappellent un repère.','Pour allonger une outro trop courte.','Une boucle sur une voix se remarque dès le deuxième passage.'],
+pads:['Pads','Huit pastilles : hot cue, pad FX, beat jump, sampler. Avec SHIFT : keyboard, beat loop, key shift.','Hot cue pour entrer directement au drop, beat jump pour sauter 32 temps.','Vérifie le mode allumé avant de taper.'],
+load:['Navigation et LOAD','Le bouton rotatif parcourt ta liste. LOAD envoie le morceau choisi sur la platine.','Dès que la transition précédente est finie.','Ne charge pas sur la platine qui joue dans la salle.'],
+trim:['TRIM','Règle le niveau d\'entrée du morceau.','Avant de l\'envoyer dans la salle, sur son passage le plus fort.','Dans le rouge, le son sature et rien ne le répare ensuite.'],
+eq:['EQ : HI, MID, LOW','Trois boutons pour doser aigus, médiums et graves.','À chaque transition calée, LOW en premier.','Deux LOW ouverts en même temps donnent un grave boueux.'],
+cfx:['CFX','Un seul bouton pour filtrer. À gauche, le son devient sourd. À droite, il perd ses graves.','Pour amincir A pendant qu\'il sort.','Remets-le à midi avant de charger le morceau suivant.'],
+cue:['CUE casque','Envoie la voie dans ton casque, même fader fermé. HEADPHONES MIX dose casque et salle.','Pour préparer B sans que la salle l\'entende.','Avec les deux CUE allumés, on ne sait plus qui est qui.'],
+fader:['Faders de voie','Le volume de chaque morceau dans la salle.','Pour faire entrer B progressivement.','Il ne sert pas à corriger un morceau trop faible : utilise le TRIM.'],
+xf:['Crossfader','À gauche on n\'entend que A, à droite que B, au centre les deux.','Coupes rapides, scratch, hip-hop.','Oublié à gauche, il rend B muet.'],
+fx:['BEAT FX','Effets calés sur le tempo : écho, réverbération et d\'autres. On choisit l\'effet, la voie, la dose, puis on l\'active.','Un écho sur A pour sortir sans caler le suivant.','Oublier de l\'éteindre.'],
+smart:['SMART FADER et SMART CFX','SMART FADER automatise tempo, volume et basses pendant le fondu. SMART CFX combine plusieurs effets sur un bouton.','Pour découvrir, ou pour te dépanner.','Éteins-les pour apprendre : ils cachent ce qui se passe.'],
+master:['MASTER LEVEL','Le volume général envoyé aux enceintes.','Une fois au début, puis presque jamais.','Ne monte pas le MASTER pour compenser un TRIM trop bas.']};
+const R=(x,y,w,h,r=5)=>`<rect class="z" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`,C=(x,y,r)=>`<circle class="z" cx="${x}" cy="${y}" r="${r}"/>`,kn=(x,y,r=14)=>C(x,y,r)+`<path d="M${x} ${y}V${y-r+2}" stroke="#fff" stroke-width="3"/>`;
+const sl=(x,y,h)=>`<rect x="${x-20}" y="${y}" width="40" height="${h}" rx="6" fill="#222127"/><path d="M${x} ${y+10}V${y+h-10}" stroke="#000" stroke-width="5"/>`+R(x-15,y+h/2-9,30,18,3);
+const dks=f=>f(18,'#f2452d')+f(602,'#5b7bff');
+const Z={loop:dks(o=>[0,1,2,3].map(i=>R(o+22+i*52,34,44,22)).join('')),sync:dks(o=>R(o+260,34,62,30)),jog:dks((o,c)=>C(o+150,208,122)+`<circle cx="${o+150}" cy="208" r="96" fill="#2b2931"/><circle cx="${o+150}" cy="208" r="30" fill="${c}"/><path d="M${o+150} 122v32" stroke="#fff" stroke-width="5"/>`),tempo:dks(o=>sl(o+300,100,260)),pads:dks(o=>[0,1,2,3,4,5,6,7].map(i=>R(o+84+i%4*62,380+(i>3)*64,54,54,8)).join('')),play:dks(o=>C(o+44,398,25)+C(o+44,466,25)+`<path d="M${o+38} 456v20l16-10z" fill="#fff"/>`),
+load:R(385,28,44,24)+R(485,28,44,24)+kn(457,40,17),master:kn(568,44),trim:kn(410,88)+kn(500,88),eq:[126,164,202].map(y=>kn(410,y)+kn(500,y)).join(''),cfx:kn(410,248,17)+kn(500,248,17),cue:R(393,276,34,20)+R(483,276,34,20),fader:sl(410,306,130)+sl(500,306,130),xf:`<rect x="380" y="466" width="150" height="44" rx="6" fill="#222127"/><path d="M392 488H518" stroke="#000" stroke-width="5"/>`+R(446,473,18,30,3),fx:R(550,100,36,20)+R(550,128,36,20)+kn(568,178)+R(550,204,36,30),smart:R(440,240,30,16)+R(550,300,36,24)};
+const flx='<rect width="960" height="540" rx="26" fill="#17161a"/>'+Object.keys(Z).map(k=>`<g data-m="${k}" tabindex="0" role="button" aria-label="${M[k][0]}">${Z[k]}</g>`).join('');
+all('.flx').forEach(s=>s.innerHTML=flx);
+let mk='tempo';const mshow=k=>{mk=k;const m=M[k];all('.flx g[data-m]',document.querySelector('[data-id=commandes]')).forEach(g=>g.classList.toggle('on',g.dataset.m===k));$('mi').innerHTML=`<h3>${m[0]}</h3><p>${m[1]}</p><p><b>Quand :</b> ${m[2]}</p><p><b>Attention :</b> ${m[3]}</p>`;all('button',$('ml')).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k))};
+$('ml').innerHTML=Object.keys(M).map(k=>`<button data-m="${k}">${M[k][0]}</button>`).join('');
+const mclick=e=>{const g=e.target.closest('[data-m]');if(!g||e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(e.type==='keydown')e.preventDefault();mshow(g.dataset.m);if(g.closest('.hero'))location.hash='platine-commandes'};
+all('.flx').forEach(s=>{s.onclick=mclick;s.onkeydown=mclick});$('ml').onclick=mclick;mshow('tempo');
+
+/* Morceaux du studio. Motifs sur 16 doubles croches ; x coup, o charley ouvert, g coup léger.
+   b : basse en demi-tons (base 36). c accords, g guitare, t percussions, v cordes, p progression par mesure */
+const KF={'1A':51.9,'2A':38.9,'3A':58.3,'4A':43.7,'5A':65.4,'6A':49,'7A':73.4,'8A':55,'9A':41.2,'10A':61.7,'11A':46.2,'12A':69.3};
+const FO=[['Intro',4],['Couplet',8],['Refrain',8],['Break',4],['Refrain',8],['Outro',8]],CL=[['Intro',8],['Groove',8],['Break',8],['Drop',8],['Outro',8]];
+const K4='x...x...x...x...',S2='....x.......x...',OH='..o...o...o...o.',NO='................';
+const GE={
+Funk:[{st:FO,k:'x.x....x..x.....',s:'....x..g.g..x..g',h:'x.x.x.x.x.x.x.o.',b:'0..0..a.c..a.0..',g:'..x.xx....x.xx..',c:NO,t:NO},
+ ['Premier temps','f1',100,'8A',{},'Basse claquée, guitare serrée, gros accent sur le 1.'],
+ ['Pantalon large','f2',104,'9A',{b:'0.0...3.5.6.7...',g:'x..x..x.x..x..x.',p:[0,0,5,0]},'Le riff de basse monte par demi-tons.'],
+ ['Cave à groove','f3',96,'7A',{k:'x.....x...x..x..',b:'0.....0a..c...a.',c:'....x.......x...',live:1},'Batteur live : le tempo flotte d\'environ 1 %.'],
+ ['Chrome et cuir','f4',110,'8A',{k:K4,b:'0..0c..0a..0c...',c:'x.....x.........',p:[0,0,3,5]},'Disco-funk au kick régulier. La passerelle vers la disco.']],
+Soul:[{st:FO,k:'x.......x.x.....',s:S2,h:'x.x.x.x.x.x.x.x.',t:'....x.......x...',b:'0...7...a...7...',c:'x.......x.......',g:NO,ep:1,v:1,p:[0,5,3,7]},
+ ['Lettre du dimanche','s1',78,'5A',{b:'0.....7.a.......'},'Lente et profonde. Laisse chaque accord finir.'],
+ ['Carreaux bleus','s2',96,'8A',{k:'x..x....x.x.....',p:[0,0,5,5]},'Mi-tempo, facile à enchaîner avec la funk.'],
+ ['Tambourin','s3',112,'7A',{k:K4,h:'..x...x...x...x.',b:'0.0.7.7.a.a.7.7.'},'Rapide, tambourin sur 2 et 4. Mène à la disco.'],
+ ['Gants blancs','s4',118,'8A',{k:K4,s:K4,b:'0.4.7.9.a.9.7.4.',live:1},'Caisse claire à chaque temps, batteur live.']],
+Disco:[{st:FO,k:K4,s:S2,h:OH,t:NO,b:'0.c.0.c.0.c.0.c.',g:'..xx..xx..xx..xx',c:NO,v:1,p:[0,0,5,7]},
+ ['Boule à facettes','d1',118,'8A',{},'Basse en octaves et cordes : le modèle du genre.'],
+ ['Patins rouges','d2',114,'7A',{b:'0..c0..ca..70...',g:'x.x..x.xx.x..x.x'},'Plus lente, proche de la funk.'],
+ ['Minuit satin','d3',122,'9A',{b:'0.c.0.c.3.f.5.h.',p:[0,3,5,7]},'Rapide et orchestrale. Prête pour la house.'],
+ ['Orchestre live','d4',116,'8A',{t:'x..x..x.x..x..x.',live:1},'Percussions et tempo humain : surveille le jog.']],
+House:[{st:CL,k:K4,s:S2,h:OH,t:NO,b:'..0...0...3..7..',c:'x..x..x.........',g:NO},
+ ['Sous-sol 124','h1',124,'8A',{},'Accords courts, basse entre les kicks.'],
+ ['Sample doré','h2',122,'8A',{b:'0.c...0.c...a.c.',g:'..xx..xx..xx..xx',v:1},'Esprit disco filtrée. La suite naturelle de « Minuit satin ».'],
+ ['Piano du matin','h3',125,'9A',{c:'x..x..x...x.x...',ep:1,p:[0,5,3,7]},'Piano lumineux : attention aux tonalités.'],
+ ['Rideau tiré','h4',120,'7A',{c:'...x......x.....',b:'0.....0...3...5.',t:'..x..x.x..x..x..'},'Plus lente et feutrée, bonne entrée après la disco.']],
+'Tech house':[{st:CL,k:K4,s:'....x.......x..g',h:OH,t:'...x..x....x..x.',b:'..00..0...0.3.0.',c:NO,g:NO},
+ ['Valise à roulettes','t1',126,'9A',{},'Basse roulante, presque pas de mélodie.'],
+ ['Béton souple','t2',127,'8A',{b:'.0.0..0..0.0..a.',c:'......x.........'},'Un seul accord, beaucoup de percussions.'],
+ ['Interphone','t3',128,'9A',{b:'0..0..0..0..3.0.',c:'..............x.'},'Trois contre quatre : la basse tourne.'],
+ ['Parking niveau 3','t4',130,'8A',{b:'.00..00..00..0a.'},'La plus sèche. Dernière marche avant la techno.']],
+Techno:[{st:CL,k:K4,s:NO,h:OH,t:NO,b:'.000.000.000.000',c:'...x............',g:NO},
+ ['Hangar est','n1',132,'8A',{},'Kick lourd et basse continue.'],
+ ['Ligne 13','n2',130,'9A',{s:S2,b:'..0...0...0...0.',c:'...x..x....x....'},'Accords en écho, plus douce. Bonne première techno.'],
+ ['Néon froid','n3',135,'7A',{h:'x.o.x.o.x.o.x.o.',b:'000.000.000.003.'},'Hypnotique, tout en doubles croches.'],
+ ['Turbine','n4',138,'8A',{t:'x.xx.xx.x.xx.xx.',c:NO},'Rapide et percussive, aucune mélodie à accorder.']],
+'Deep house':[{st:CL,k:K4,s:S2,h:OH,t:NO,b:'0.....0...3...5.',c:'...x......x.....',g:NO,ep:1},['Eau tiède','e1',120,'7A',{},'Kick rond, accords doux.'],['Banc de brume','e2',118,'8A',{b:'0..0......7...a.'},'Très calme, longue à installer.'],['Lampe basse','e3',122,'9A',{c:'x.....x...x.....'},'Plus appuyée.']],
+'Hip-hop':[{st:FO,k:'x..x......x.....',s:S2,h:'x.x.x.x.x.x.x.x.',t:NO,b:'0..0......3...a.',c:'x.......x.......',g:NO,ep:1},['Cassette','p1',87,'8A',{},'Son double exact est à 174.'],['Bloc 4','p2',92,'9A',{k:'x.....xx..x.....'},'Kick doublé.'],['Trottoir','p3',98,'8A',{g:'..x...x...x...x.',c:NO},'Sample de guitare, proche de la funk.']],
+Dubstep:[{st:CL,k:'x.....x.........',s:'........x.......',h:'x..x..x.x..x..x.',t:NO,b:'0.....0...3.1...',c:NO,g:NO},['Plaque de fonte','b1',140,'9A',{},'Une caisse claire par mesure.'],['Tunnel','b2',140,'8A',{b:'000...0.3.3.1...'},'Basse plus active.'],['Eau noire','b3',142,'11A',{k:'x.........x.....'},'Très espacé.']],
+'Drum and bass':[{st:CL,k:'x.........x.....',s:S2,h:'x.x.x.x.x.x.x.x.',t:NO,b:'0.....0.....3...',c:'x...............',g:NO},['Double appel','r1',174,'8A',{},'Le double de « Cassette ».'],['Rocade','r2',172,'9A',{s:'....x..g.g..x...'},'Caisse claire bavarde.'],['Pluie fine','r3',176,'7A',{ep:1,p:[0,0,3,5]},'Nappes mélodiques.']],
+Amapiano:[{st:CL,k:K4,s:'............x...',h:'xxxxxxxxxxxxxxxx',t:NO,b:'...0..0.3..5..3.',c:'x.....x.........',g:NO,ep:1},['Terrasse','m1',113,'8A',{},'Shaker continu, basse décalée.'],['Bois creux','m2',111,'7A',{b:'0..0..5..3.0..7.'},'La basse mène.'],['Fin de journée','m3',115,'9A',{c:'x..x..x...x.....'},'Plus d\'accords.']],
+Afrobeats:[{st:FO,k:'x......x..x.....',s:'...x..x.....x...',h:'x.xxx.x.x.xxx.x.',t:NO,b:'0.....0.7...5...',c:'...x..x....x....',g:NO},['Ruban vert','a1',104,'7A',{},'Percussions croisées.'],['Marché couvert','a2',100,'8A',{g:'x..x..x.....x...'},'Guitare claire.'],['Soir de pluie','a3',108,'9A',{},'Plus vive.']],
+Reggaeton:[{st:FO,k:K4,s:'...x..x....x..x.',h:'x.x.x.x.x.x.x.x.',t:NO,b:'0..0..3.5..5..3.',c:'..x...x...x...x.',g:NO},['Balcon','g1',95,'5A',{},'Le motif dembow.'],['Scooter','g2',98,'8A',{c:NO},'Très sec.'],['Sel marin','g3',92,'7A',{},'Plus lent.']]};
+const TOP=['Funk','Soul','Disco','House','Tech house','Techno'],GK=Object.keys(GE);
+const S=GK.flatMap(g=>GE[g].slice(1).map(([n,id,bpm,key,o,d])=>({p:[0],...GE[g][0],...o,ge:g,n,id,bpm,key,d,f:KF[key]})));
+const TOT=160,OWN='Mes morceaux',tt=d=>S[d.i].tot||TOT,SEC=st=>{let a=0;return st.map(([n,l])=>({n,l,a:(a+=l)-l}))};for(const x of S)x.sc=SEC(x.st);
+const ix=id=>S.findIndex(s=>s.id===id);
+const opt=g=>S.map((x,i)=>x.ge===g?`<option value="${i}">${x.n}, ${x.bpm} BPM</option>`:'').join('');
+const gopt=`<optgroup label="Tes genres">${TOP.map(g=>`<option>${g}</option>`).join('')}</optgroup><optgroup label="Tes fichiers"><option disabled>Mes morceaux</option></optgroup><optgroup label="Autres genres">${GK.filter(g=>!TOP.includes(g)).map(g=>`<option>${g}</option>`).join('')}</optgroup>`;
+const lib=g=>{all('button',$('sg')).forEach(b=>b.setAttribute('aria-pressed',b.textContent===g));$('snd').innerHTML=`<div class="trs">${S.map((x,i)=>x.ge===g?`<div><h4>${x.n}</h4><span><button class="btn" style="background:#c92c17" data-l="a,${i}">Sur A</button><button class="btn" style="background:#2447e0" data-l="b,${i}">Sur B</button></span><p>${x.bpm} BPM, tonalité ${x.key}. ${x.d}</p></div>`:'').join('')}</div>`};
+$('sg').innerHTML=GK.map(g=>`<button>${g}</button>`).join('');$('sg').onclick=e=>{if(e.target.tagName==='BUTTON')lib(e.target.textContent)};lib('Funk');
+$('snd').onclick=e=>{const l=e.target.dataset.l;if(!l)return;const[k,i]=l.split(',');load(k,+i);e.target.textContent='Chargé sur '+k.toUpperCase();setTimeout(()=>e.target.textContent='Sur '+k.toUpperCase(),1500)};
+
+/* Moteur : pos en temps */
+let cx=null,nz=null,tm=0;
+const mkd=i=>({i,pct:0,rg:6,pos:0,t0:0,next:0,run:false,mt:true,hi:50,mid:50,low:50,cfx:50,vol:100,ec:0,mu:false,lp:null,w:0,bpm:S[i].bpm});
+const D={a:mkd(ix('d1')),b:mkd(ix('h2'))};let X=50;
+const now=()=>cx?cx.currentTime:0,at=d=>d.run?d.pos+Math.max(0,now()-d.t0)*d.bpm/60:d.pos;
+const vis=(d,p=at(d))=>d.lp!==null&&p>=d.lp?d.lp+(p-d.lp)%8:p;
+const anchor=(d,sh=0)=>{d.pos=Math.max(0,at(d)+sh);d.t0=now();if(sh)d.next=Math.ceil(d.pos*4-.001)};
+const env=(g,t,v,l)=>{g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l)};
+const osc=(o,ty,f,t,v,l,f2)=>{const s=cx.createOscillator(),g=cx.createGain();s.type=ty;s.frequency.setValueAtTime(f,t);if(f2)s.frequency.exponentialRampToValueAtTime(f2,t+.09);env(g,t,v,l);s.connect(g).connect(o);s.start(t);s.stop(t+l+.02)};
+const noise=(o,t,v,l,hp)=>{const s=cx.createBufferSource(),g=cx.createGain(),f=cx.createBiquadFilter();s.buffer=nz;f.type='highpass';f.frequency.value=hp;env(g,t,v,l);s.connect(f).connect(g).connect(o);s.start(t,Math.random()*.1);s.stop(t+l+.02)};
+const sec=(d,p)=>{const m=Math.floor((((p+.001)%tt(d))+tt(d))%tt(d)/4),L=S[d.i].sc,i=Math.max(0,L.findIndex(x=>m<x.a+x.l)),x=L[i];return{n:x.n,l:x.l,i,b:m-x.a,m,left:x.l-(m-x.a),nx:L[(i+1)%L.length].n}};
+const LY={Intro:'dg',Couplet:'dbgt',Refrain:'dbgctv',Groove:'dbt',Break:'hcgtv',Drop:'dbgctv',Outro:'dt'},SM=[0,3,7,10];
+const pad=(o,f,t,l)=>{const q=cx.createBiquadFilter(),g=cx.createGain();q.type='lowpass';q.frequency.value=2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+l*.3);g.gain.linearRampToValueAtTime(0,t+l);q.connect(g).connect(o);for(const n of[0,7,15]){const s=cx.createOscillator();s.type='sawtooth';s.frequency.value=f*2**(n/12);s.detune.value=n;s.connect(q);s.start(t);s.stop(t+l+.02)}};
+const hit=(d,i0,t)=>{const s=S[d.i],i=Math.floor(vis(d,i0/4)*4+.01),q=((i%16)+16)%16,o=d.in,m=d.mt?1:d.bpm/s.bpm,z=sec(d,i/4),Q=LY[z.n],has=c=>Q.includes(c),l=60/d.bpm/4,pr=s.p[z.b%s.p.length],R=s.f*m*2**(pr/12),hiR=R*(s.f<50?8:4);
+if(has('d')){if(s.k[q]==='x')osc(o,'sine',165*m,t,.95,s.ge==='Techno'?.32:.22,48*m);const y=s.s[q];if(y!=='.'){const v=y==='g'?.25:1;noise(o,t,.38*v,.13,1400*m);osc(o,'triangle',190*m,t,.25*v,.08)}}
+const y=s.h[q];if((has('d')||has('h'))&&y!=='.')noise(o,t,y==='o'?.2:.11,y==='o'?.13:.045,7500);
+if(has('t')&&s.t[q]==='x'){if(s.ge==='Soul')noise(o,t,.22,.09,5200);else{osc(o,'sine',(q%3?310:235)*m,t,.28,.1,170*m)}}
+if(has('b')&&s.b[q]!=='.'){const f=R*2**(parseInt(s.b[q],36)/12),sl=s.ge==='Funk'||s.ge==='Disco';osc(o,'triangle',f,t,.55,Math.max(.13,l*1.7));osc(o,sl?'sawtooth':'square',f,t,sl?.13:.06,l*1.1);if(sl)osc(o,'square',f*4,t,.05,.03)}
+if(has('g')&&s.g[q]==='x')for(const n of[3,7,10])osc(o,'sawtooth',hiR*2*2**(n/12),t,.045,q%4===2?.07:.035);
+if(has('c')&&s.c[q]==='x')for(const n of SM)if(s.ep){osc(o,'sine',hiR*2**(n/12),t,.085,.5);osc(o,'triangle',hiR*2*2**(n/12),t,.02,.2)}else osc(o,'sawtooth',hiR*2**(n/12),t,.035,.2);
+if(has('v')&&s.v&&q===0)pad(o,hiR,t,l*16)};
+const boot=async()=>{if(!cx){cx=new(window.AudioContext||window.webkitAudioContext)();nz=cx.createBuffer(1,cx.sampleRate*.5,cx.sampleRate);const n=nz.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1;
+const cp=cx.createDynamicsCompressor(),mg=cx.createGain();mg.gain.value=.55;cp.connect(mg).connect(cx.destination);
+for(const k in D){const d=D[k],bq=(ty,f)=>{const q=cx.createBiquadFilter();q.type=ty;q.frequency.value=f;return q};d.in=bq('lowshelf',220);d.fm=bq('peaking',1100);d.fm.Q.value=.6;d.fh=bq('highshelf',4000);d.lpf=bq('lowpass',20000);d.hp=bq('highpass',20);d.dry=cx.createGain();d.snd=cx.createGain();d.snd.gain.value=0;d.dl=cx.createDelay(2);d.fb=cx.createGain();d.fb.gain.value=.55;d.g=cx.createGain();d.x=cx.createGain();
+d.in.connect(d.fm).connect(d.fh).connect(d.lpf).connect(d.hp);d.hp.connect(d.dry).connect(d.g).connect(d.x).connect(cp);d.hp.connect(d.snd).connect(d.dl);d.dl.connect(d.fb).connect(d.dl);d.dl.connect(d.x)}}
+await cx.resume();if(!tm)tm=setInterval(tick,25);lev()};
+const db=v=>v<50?(v/50-1)*36:(v-50)/50*6;
+const lev=()=>{if(!cx)return;const t=now(),s=(p,v)=>p.setTargetAtTime(v,t,.012);for(const k in D){const d=D[k];s(d.in.gain,db(d.low));s(d.fm.gain,db(d.mid)*.8);s(d.fh.gain,db(d.hi));s(d.lpf.frequency,d.cfx<50?180*(110**(d.cfx/50)):20000);s(d.hp.frequency,d.cfx>50?20*(200**((d.cfx-50)/50)):20);s(d.g.gain,d.mu?0:d.vol/100);const x=X/100;s(d.x.gain,Math.min(1,2*(k==='a'?1-x:x)))}};
+const tick=()=>{const t=now();for(const k in D){const d=D[k];rec(d);if(!d.run)continue;if(S[d.i].own){if(at(d)>=tt(d)&&d.lp===null){anchor(d);d.run=false;d.pos=0;ui()}continue}if(S[d.i].live){const w=[0,.009,-.007,.011,-.009][Math.floor(at(d)/16)%5];if(w!==d.w){anchor(d);d.w=w;d.bpm=bb(d)}}for(let g=0;g<64;g++){const w=d.t0+(d.next/4-d.pos)*60/d.bpm;if(w>t+.12)break;if(w>=t-.02)hit(d,d.next,Math.max(w,t));d.next++}}};
+const play=async k=>{try{await boot()}catch(e){$('hp').textContent='Le son ne démarre pas dans ce navigateur.';return}const d=D[k];anchor(d);d.run=!d.run;if(d.run){d.t0=now()+.03;d.next=Math.ceil(d.pos*4-.001);clearTimeout(d.et);d.snd.gain.setTargetAtTime(0,now(),.01);d.dry.gain.cancelScheduledValues(now());d.dry.gain.setTargetAtTime(1,now(),.005)}ui()};
+const halt=()=>{for(const k in D){const d=D[k];anchor(d);d.run=false;clearTimeout(d.et);if(cx){d.snd.gain.setTargetAtTime(0,now(),.01);d.dry.gain.cancelScheduledValues(now());d.dry.gain.setTargetAtTime(1,now(),.01)}}ui()};
+/* Lecture d'un fichier : la source suit la position calculée de la platine */
+const rec=d=>{if(!cx)return;const z=S[d.i],t=now(),c=d.src,stop=()=>{if(!d.src)return;const q=d.src;d.src=null;q.g.gain.setTargetAtTime(0,now(),.003);q.n.stop(now()+.03)};
+if(!d.run||!z.own||c&&c.z!==z)stop();if(!d.run||!z.own)return;
+const spb=60/z.bpm0,rate=d.bpm*spb/60,want=z.off+vis(d)*spb;
+if(d.src){if(t<d.src.t0+.02)return;const is=d.src.a+(t-d.src.t0)*d.src.r;if(Math.abs(is-want)<.007){if(Math.abs(d.src.r-rate)>1e-5){d.src.a=is;d.src.t0=t;d.src.r=rate;d.src.n.playbackRate.setValueAtTime(rate,t)}return}stop()}
+const t0=Math.max(t+.004,d.t0),n=cx.createBufferSource(),g=cx.createGain(),a=z.off+vis(d,d.pos+(t0-d.t0)*d.bpm/60)*spb;n.buffer=z.buf;n.playbackRate.value=rate;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(z.gain,t0+.004);n.connect(g).connect(d.in);n.start(t0,Math.max(0,a));d.src={n,g,a,t0,r:rate,z}};
+const analyse=buf=>{const sr=buf.sampleRate,H=Math.round(sr/200),fs=sr/H,L=buf.getChannelData(0),Rr=buf.numberOfChannels>1?buf.getChannelData(1):L,N=Math.floor(L.length/H),pk=new Float32Array(N),lo=new Float32Array(N);let y=0,sq=0;const al=1-Math.exp(-2*Math.PI*160/sr);
+for(let i=0;i<N;i++){let m=0,e=0;for(let j=i*H;j<(i+1)*H;j++){const x=(L[j]+Rr[j])/2;y+=al*(x-y);const A=Math.abs(x);if(A>m)m=A;e+=y*y;sq+=x*x}pk[i]=m;lo[i]=e/H}
+const on=new Float32Array(N);for(let i=2;i<N;i++)on[i]=Math.max(0,Math.log(1e-5+lo[i])-Math.log(1e-5+lo[i-2]))+.5*Math.max(0,pk[i]-pk[i-2]);
+const s0=Math.floor(N*.12),s1=Math.min(N,s0+Math.floor(fs*110)),O=on.subarray(s0,s1);let mean=0;for(const v of O)mean+=v;mean/=O.length||1;const Z=O.map(v=>v-mean);
+const ac=l=>{const a=Math.floor(l),f=l-a,n=Z.length-a-1;if(n<fs*4)return 0;let q=0;for(let i=0;i<n;i++)q+=Z[i]*(Z[i+a]*(1-f)+Z[i+a+1]*f);return q/n};
+let best=120,bs=-1e9;for(let b=70;b<180;b+=.5){const l=fs*60/b;let q=0;for(const k of[1,2,4,8])q+=ac(l*k);q*=Math.exp(-(Math.log2(b/116)**2)/1.1);if(q>bs){bs=q;best=b}}
+let b2=best;bs=-1e9;for(let b=best-1;b<=best+1;b+=.05){const l=fs*60/b;let q=0;for(const k of[4,8,16,32])q+=ac(l*k);if(q>bs){bs=q;b2=b}}
+if(Math.abs(b2-Math.round(b2))<.12)b2=Math.round(b2);
+const l=fs*60/b2,bin=new Float32Array(48);for(let i=0;i<Math.min(N,fs*60);i++)bin[Math.floor((i%l)/l*48)%48]+=on[i];let bi=0;for(let i=1;i<48;i++)if(bin[i]>bin[bi])bi=i;
+return{bpm:Math.round(b2*100)/100,off:(bi/48)*l/fs,pk,fs,rms:Math.sqrt(sq/(N*H))}};
+const grid=z=>{z.spb=60/z.bpm0;z.bpm=z.bpm0;const bars=Math.max(1,Math.floor((z.buf.duration-z.off)/z.spb/4)),E0=[];z.tot=bars*4;z.sc=[];for(let a=0;a<bars;a+=8){const l=Math.min(8,bars-a);let e=0,c=0;for(let i=Math.floor((z.off+a*4*z.spb)*z.fs);i<(z.off+(a+l)*4*z.spb)*z.fs&&i<z.pk.length;i++){e+=z.pk[i];c++}E0.push(e/(c||1));z.sc.push({n:'Phrase '+(a/8+1),l,a})}const M0=Math.max(...E0,.001);z.sc.forEach((x,i)=>x.e=Math.round(8+90*(E0[i]/M0)**2))};
+const regrid=(fn)=>{const ks=Object.keys(D);return z=>{const at0=ks.map(k=>D[k]).filter(d=>S[d.i]===z).map(d=>[d,z.off+vis(d)*60/z.bpm0]);fn(z);z.off=((z.off%(240/z.bpm0))+240/z.bpm0)%(240/z.bpm0);grid(z);for(const[d,t]of at0){let p=(t-z.off)/z.spb;if(p<0)p=0;d.pos=p;d.t0=now();d.lp=null;d.bpm=bb(d);d.sh=-1}ui()}};
+const openFile=async(k,file)=>{if(!file)return;const say=(a,b)=>{$('hp').innerHTML='<b></b><br>';$('hp').firstChild.textContent=a;$('hp').append(b)};if(file.size>250e6)return say('Fichier trop lourd','Choisis un fichier de moins de 250 Mo.');say('Analyse en cours',file.name);
+try{await boot();const buf=await cx.decodeAudioData(await file.arrayBuffer());await new Promise(r=>setTimeout(r,30));const a=analyse(buf);const z={own:1,ge:OWN,n:file.name.replace(/\.[^.]+$/,'').slice(0,60),id:'u'+S.length,p:[0],key:'?',bpm:a.bpm,bpm0:a.bpm,off:a.off,buf,pk:a.pk,fs:a.fs,gain:Math.min(1.6,Math.max(.25,.17/(a.rms||.17)))};grid(z);S.push(z);all('option',dk).filter(o=>o.textContent===OWN).forEach(o=>o.disabled=false);load(k,S.length-1);say('Morceau chargé : '+fr(a.bpm)+' BPM estimés',' Lance-le et compte. Si le 1 du lecteur ne tombe pas avec la musique, appuie sur « Le 1 est ici » pile sur un premier temps.')}
+catch(e){say('Ce fichier ne se lit pas','Essaie un MP3, un WAV ou un AAC sans protection. Les titres d\'un abonnement Apple Music sont verrouillés.')}};
+const bb=d=>S[d.i].bpm*(1+d.pct/100)*(1+d.w);const tempo=(k,p)=>{const d=D[k];anchor(d);d.pct=p;d.bpm=bb(d);ui()};
+const seek=(k,m)=>{const d=D[k],p=at(d)%4;d.pos=((m*4%tt(d))+tt(d))%tt(d)+p;d.t0=now();d.lp=null;d.next=Math.ceil(d.pos*4-.001);ui()};
+const load=(k,i)=>{const d=D[k];d.run=false;Object.assign(d,{i,pos:0,pct:0,w:0,lp:null,bpm:S[i].bpm,next:0});ui()};
+const rt=()=>[1,2,.5].sort((x,y)=>Math.abs(Math.log(D.b.bpm/D.a.bpm/x))-Math.abs(Math.log(D.b.bpm/D.a.bpm/y)))[0];
+const gapB=()=>{const r=rt(),m=r<1?r:1;let g=(at(D.b)-at(D.a)*r)%m;if(g>m/2)g-=m;if(g<=-m/2)g+=m;return g},ms=()=>gapB()*60000/D.b.bpm,df=()=>D.b.bpm-D.a.bpm*rt();
+const sync=k=>{const r=rt(),d=D[k];tempo(k,((k==='b'?D.a.bpm*r:D.b.bpm/r)/S[d.i].bpm/(1+d.w)-1)*100);if(D.a.run&&D.b.run){const g=gapB();anchor(d,k==='b'?-g:g/r)}ui()};
+const echo=k=>{const d=D[k];if(!cx||!d.run)return;const t=now(),b=60/d.bpm;d.ec++;d.dl.delayTime.setValueAtTime(Math.min(1.9,b*.75),t);d.snd.gain.setTargetAtTime(.8,t,.01);d.dry.gain.setTargetAtTime(0,t+b,.05);d.snd.gain.setTargetAtTime(0,t+b*2,.05);d.et=setTimeout(()=>{anchor(d);d.run=false;d.dry.gain.setTargetAtTime(1,now(),.01);ui()},b*3000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});
+
+/* Console */
+const HP={ge:['Genre','Change le genre de cette platine. Le premier morceau du genre se charge.'],own:['Charger mon morceau','Ouvre un fichier audio de ton appareil : MP3, WAV, AAC. Il n\'est envoyé nulle part, et il faut le recharger si tu fermes la page.'],gb:['BPM du morceau','Corrige ici l\'estimation si tu connais le BPM exact.'],hf:['Diviser par deux','À utiliser si le site a compté deux fois trop vite.'],db:['Doubler','À utiliser si le site a compté deux fois trop lentement.'],tap:['TAP','Tape en rythme, au moins huit fois, pour mesurer le BPM.'],one:['Le 1 est ici','Appuie pile sur un premier temps pendant la lecture : la grille se recale dessus.'],trk:['Choix du morceau','Charge un autre morceau du même genre. Le nombre est son BPM d\'origine.'],mu:['Muet','Coupe le son de cette platine sans l\'arrêter : elle garde sa place dans la mesure.'],bk:['Reculer de 4 mesures','Saute en arrière sans perdre le calage.'],fw:['Avancer de 4 mesures','Saute en avant sans perdre le calage.'],go:['Plan du morceau','Touche une partie pour y aller. Le calage est conservé.'],lp:['Boucle de 2 mesures','Répète les 2 mesures en cours. Utile en funk et en soul, quand il n\'y a pas d\'outro. Touche à nouveau pour sortir.'],play:['PLAY','Lance ou met en pause. Appuie sur le 1 de l\'autre platine pour partir en phrase.'],cue:['CUE','Revient au tout début du son et l\'arrête, prêt à repartir.'],sync:['SYNC','Copie le tempo de l\'autre platine et aligne les temps. Il gère aussi le double, comme 87 et 174.'],jog:['Jog','Fais-le tourner pour avancer ou retarder ce son. La vitesse ne change pas, seulement la position.'],nm:['Freiner','Retarde ce son d\'un petit cran, comme un doigt posé sur le bord du jog.'],np:['Pousser','Avance ce son d\'un petit cran.'],tmp:['TEMPO','Change la vitesse. Vers le bas, plus vite. Vers le haut, plus lent, comme sur la vraie platine.'],rg:['Plage de tempo','Étend la course du slider : ±6, ±10, ±16 %, puis WIDE, limité ici à ±50 %. Sur la FLX4 : SHIFT + BEAT SYNC.'],mt:['Master Tempo','Allumé, la hauteur du son reste la même quand la vitesse change. Éteint, le son devient plus aigu ou plus grave.'],ec:['Echo out','Le son s\'éteint en rebonds et la platine s\'arrête. Tu peux lancer l\'autre à n\'importe quel BPM.'],hi:['HI, les aigus','Charleys et cymbales. Glisse vers le haut ou le bas, double-clic pour recentrer.'],mid:['MID, les médiums','Accords et caisse claire. Double-clic pour recentrer.'],low:['LOW, les graves','Kick et basse. Un seul son à la fois doit garder ses graves. Double-clic pour recentrer.'],cfx:['CFX, le filtre','À gauche le son devient sourd, à droite il perd ses graves. À midi, il ne fait rien.'],vol:['Fader de voie','Le volume de ce son dans la salle.'],xf:['Crossfader','À gauche seulement A, à droite seulement B, au centre les deux.']};
+const deck=k=>{const N=k.toUpperCase();return`<div class="dk" style="--c:var(--${k==='a'?'A':'B'})"><select class="ge" id="gn-${k}" data-c="${k}.ge" aria-label="Genre de la platine ${N}">${gopt}</select><select id="s-${k}" data-c="${k}.trk" aria-label="Morceau de la platine ${N}"></select><label class="own" data-c="${k}.own">Charger mon morceau<input type="file" id="f-${k}" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.aif,.aiff"></label><div class="gr" id="gr-${k}" hidden><label for="gb-${k}">BPM<input id="gb-${k}" data-c="${k}.gb" type="number" inputmode="decimal" min="50" max="220" step="any"></label><button data-c="${k}.hf" aria-label="Diviser le BPM par deux">÷2</button><button data-c="${k}.db" aria-label="Doubler le BPM">×2</button><button data-c="${k}.tap" style="grid-column:span 2">TAP</button><button data-c="${k}.one" style="grid-column:span 2">Le 1 est ici</button></div><div class="scr"><b id="bp-${k}"></b><span id="pc-${k}"></span></div><div class="jr"><div class="jog" data-c="${k}.jog" id="j-${k}"><i></i></div><div class="vs"><label for="t-${k}">Tempo</label><input type="range" id="t-${k}" data-c="${k}.tmp" step=".05"></div></div>
+<div class="pl" role="group" aria-label="Lecteur ${N}"><div class="pb"><button data-c="${k}.play">PLAY</button><button data-c="${k}.cue">CUE</button><button data-c="${k}.bk" aria-label="Reculer de 4 mesures">−4 mes.</button><button data-c="${k}.fw" aria-label="Avancer de 4 mesures">+4 mes.</button></div><div class="tm" id="tm-${k}"></div><div class="pn"><b id="ps-${k}"></b><span id="ti-${k}"></span></div><div class="ms4" id="ms-${k}" aria-hidden="true"></div><div class="t4" id="t4-${k}" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div><p class="ad" id="ad-${k}"></p><button data-c="${k}.mu">Couper le son de ${N}</button></div>
+<div class="bt"><button data-c="${k}.sync">SYNC</button><button data-c="${k}.nm">Freiner</button><button data-c="${k}.np">Pousser</button><button data-c="${k}.lp">Boucle</button><button data-c="${k}.ec">Echo out</button><button data-c="${k}.rg"></button><button data-c="${k}.mt" style="grid-column:1/-1">Master Tempo</button></div></div>`};
+const knob=(k,p,n)=>`<label class="kn" data-c="${k}.${p}" style="--c:var(--${k==='a'?'A':'B'})"><input type="range" min="0" max="100" value="50" id="${p}-${k}" aria-label="${n} ${k.toUpperCase()}"><i></i>${n}</label>`;
+$('desk').innerHTML=deck('a')+`<div class="mx"><span style="--c:#ff8a75">A</span><span style="--c:#a3b4ff">B</span>${[['hi','HI'],['mid','MID'],['low','LOW'],['cfx','CFX']].map(([p,n])=>knob('a',p,n)+knob('b',p,n)).join('')}${['a','b'].map(k=>`<div class="vs" style="--c:var(--${k==='a'?'A':'B'})"><label for="vol-${k}">Volume</label><input type="range" min="0" max="100" id="vol-${k}" data-c="${k}.vol"></div>`).join('')}<label class="xf" for="xf">Crossfader<input type="range" id="xf" min="0" max="100" data-c="x.xf"></label></div>`+deck('b');
+const el=c=>document.querySelector(`#desk [data-c="${c}"]`),RG=[6,10,16,50];
+const ui=()=>{for(const k in D){const d=D[k],s=$('t-'+k);const T=S[d.i];el(k+'.mt').disabled=!!T.own;el(k+'.mt').textContent=T.own?'Master Tempo indisponible sur un fichier':'Master Tempo';$('gr-'+k).hidden=!T.own;if(T.own&&document.activeElement!==$('gb-'+k))$('gb-'+k).value=T.bpm0;if(d.sh!==d.i){d.sh=d.i;$('gn-'+k).value=T.ge;$('s-'+k).innerHTML=T.own?'':opt(T.ge);if(T.own)S.forEach((x,i)=>{if(x.own)$('s-'+k).add(new Option(x.n+', '+fr(x.bpm)+' BPM',i))});$('tm-'+k).style.gap=T.own?'1px':'';$('tm-'+k).innerHTML=T.sc.map(x=>`<button data-c="${k}.go" data-m="${x.a}" style="--l:${x.l};--e:${T.own?x.e:({Intro:12,Couplet:55,Groove:55,Refrain:95,Drop:95,Break:28,Outro:12})[x.n]}%" aria-label="${x.n}, mesure ${x.a+1}">${!T.own&&x.l>4?x.n:''}</button>`).join('')+'<span class="ph0"></span>'}$('s-'+k).value=d.i;s.min=-d.rg;s.max=d.rg;s.value=d.pct;$('bp-'+k).textContent=fr(d.bpm);$('pc-'+k).textContent=(Math.abs(d.pct)<.05?'±0':(d.pct>0?'+':'−')+fr(Math.abs(d.pct)))+' %';el(k+'.play').classList.toggle('on',d.run);el(k+'.play').textContent=d.run?'PAUSE':'PLAY';el(k+'.mt').classList.toggle('on',d.mt);el(k+'.lp').classList.toggle('on',d.lp!==null);el(k+'.mu').classList.toggle('on',d.mu);el(k+'.mu').textContent=(d.mu?'Remettre':'Couper')+' le son de '+k.toUpperCase();el(k+'.mt').setAttribute('aria-pressed',d.mt);el(k+'.rg').textContent=d.rg===50?'WIDE':'±'+d.rg+' %';for(const p of['hi','mid','low','cfx']){$(p+'-'+k).value=d[p];el(k+'.'+p).style.setProperty('--v',d[p])}$('vol-'+k).value=d.vol}$('xf').value=X;lev();rec(D.a);rec(D.b)};
+const help=c=>{const h=HP[c.split('.')[1]];if(h)$('hp').innerHTML=`<b>${h[0]}</b><br>${h[1]}`};
+const dk=$('desk');dk.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-c]');if(c)help(c.dataset.c)});dk.addEventListener('focusin',e=>{const c=e.target.closest('[data-c]');if(c)help(c.dataset.c)});
+dk.addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const[k,p]=b.dataset.c.split('.'),d=D[k];({play:()=>play(k),cue:()=>{d.run=false;d.pos=0;d.next=0;d.lp=null;ui()},mu:()=>{d.mu=!d.mu;ui()},bk:()=>seek(k,Math.max(0,Math.floor(vis(d)%tt(d)/4)-4)),fw:()=>seek(k,Math.floor(vis(d)%tt(d)/4)+4),go:()=>seek(k,+b.dataset.m),hf:()=>regrid(z=>z.bpm0/=2)(S[d.i]),db:()=>regrid(z=>z.bpm0*=2)(S[d.i]),one:()=>{const z=S[d.i],a=z.off+Math.round(vis(d)*2)/2*60/z.bpm0;regrid(z=>z.off=a)(z)},tap:()=>{const t=performance.now();d.tp=(d.tp||[]).filter(x=>t-x<20000);if(d.tp.length&&t-d.tp[d.tp.length-1]>2500)d.tp=[];d.tp.push(t);const n=d.tp.length;b.textContent=n<8?'TAP '+n+'/8':'TAP';if(n>=8){const v=60000*(n-1)/(t-d.tp[0])*S[d.i].bpm/d.bpm;if(v>50&&v<220)regrid(z=>z.bpm0=Math.round(v*10)/10)(S[d.i])}},lp:()=>{const p=vis(d);anchor(d);if(d.lp!==null){d.pos=p;d.next=Math.ceil(p*4-.001);d.lp=null}else d.lp=Math.floor(p/4)*4;ui()},sync:()=>sync(k),nm:()=>anchor(d,-.03),np:()=>anchor(d,.03),ec:()=>echo(k),rg:()=>{d.rg=RG[(RG.indexOf(d.rg)+1)%4];if(Math.abs(d.pct)>d.rg)tempo(k,Math.sign(d.pct)*d.rg);ui()},mt:()=>{d.mt=!d.mt;ui()}})[p]()});
+dk.addEventListener('change',e=>{const t=e.target,[p,k]=t.id.split('-');if(p==='f'){openFile(k,t.files[0]);t.value=''}if(p==='gb'&&+t.value>=50&&+t.value<=220)regrid(z=>z.bpm0=+t.value)(S[D[k].i])});
+dk.addEventListener('dragover',e=>e.preventDefault());dk.addEventListener('drop',e=>{e.preventDefault();const c=e.target.closest('.dk');if(c)openFile(c===dk.firstElementChild?'a':'b',e.dataTransfer.files[0])});
+dk.addEventListener('input',e=>{const t=e.target,[p,k]=t.id.split('-');if(p==='f'||p==='gb')return;if(t.id==='xf'){X=+t.value;lev()}else if(p==='s')load(k,+t.value);else if(p==='gn')load(k,S.findIndex(x=>x.ge===(t.value)));else if(p==='t')tempo(k,+t.value);else{D[k][p]=+t.value;ui()}});
+const snap=v=>Math.abs(v-50)<4?50:Math.max(0,Math.min(100,v));
+for(const kn of all('.kn',dk)){const[k,p]=kn.dataset.c.split('.');let y=null,v=0;kn.onpointerdown=e=>{e.preventDefault();kn.setPointerCapture(e.pointerId);y=e.clientY-e.clientX;v=D[k][p];kn.firstElementChild.focus({preventScroll:true})};kn.onpointermove=e=>{if(y===null)return;D[k][p]=snap(v+(y-(e.clientY-e.clientX))*.7);ui()};kn.onpointerup=kn.onpointercancel=()=>y=null;kn.ondblclick=()=>{D[k][p]=50;ui()}}
+for(const k in D){const j=$('j-'+k);let a=null;const an=e=>{const r=j.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};j.onpointerdown=e=>{j.setPointerCapture(e.pointerId);a=an(e)};j.onpointermove=e=>{if(a===null)return;const n=an(e);let d=n-a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;a=n;anchor(D[k],d*.12)};j.onpointerup=j.onpointercancel=()=>a=null}
+
+/* Exercices : étape = [texte, commande à entourer, test] */
+let held=0;const both=()=>D.a.run&&D.b.run,tight=()=>both()&&Math.abs(df())<.15&&Math.abs(ms())<28,hold=f=>{held=f?held+1:0;return held>9};
+const pA=['Lance la platine A avec PLAY.','a.play',()=>D.a.run],eq=()=>tempo('b',(S[D.a.i].bpm/S[D.b.i].bpm-1)*100);
+const lm=()=>{const m=((vis(D.a)-vis(D.b))%16+16)%16;return m>8?m-16:m};
+const E=[
+{id:'boutons',n:'Les boutons',g:'Un seul morceau disco, pour entendre ce que fait chaque commande.',a:'d1',b:'h2',s:()=>{D.a.pos=16;D.a.next=64},t:[pA,['Coupe les graves de A : LOW tout en bas.','a.low',()=>D.a.low<8],['Remets LOW au centre.','a.low',()=>D.a.low===50],['Tourne CFX vers la droite, le son s\'amincit.','a.cfx',()=>D.a.cfx>75],['Remets CFX au centre.','a.cfx',()=>D.a.cfx===50],['Bouge le TEMPO d\'au moins 3 %.','a.tmp',()=>Math.abs(D.a.pct)>=3]],w:'Tu as utilisé les commandes principales. Les basses et le tempo servent à presque chaque transition.'},
+{id:'tempo',n:'Égaliser les tempos',g:'Disco à 118, house à 122. Amène la house à la vitesse de la disco.',a:'d1',b:'h2',t:[pA,['Lance B. Écoute les kicks se décaler.','b.play',both],['Monte le TEMPO de B vers le haut jusqu\'à 118,0.','b.tmp',()=>Math.abs(df())<.12]],w:'Les vitesses sont égales. Les kicks peuvent rester décalés, mais le décalage ne bouge plus.'},
+{id:'caler',n:'Caler les temps',g:'Les deux morceaux vont déjà à 118. Il reste à superposer les kicks.',a:'d1',b:'h2',s:eq,t:[pA,['Lance B quand tu veux.','b.play',both],['Pousse ou freine B jusqu\'à n\'entendre qu\'un kick, puis tiens deux secondes.','b.jog',()=>hold(tight())]],w:'C\'est calé. C\'est le geste qu\'on répète le plus au début.'},
+{id:'phrase',n:'Partir sur le 1',g:'Lance B au début d\'un groupe de 4 mesures de A. Le lecteur sous la platine te dit où tu en es.',a:'h1',b:'h3',s:eq,t:[pA,['Attends le temps 1 de la mesure 1 ou 5 de A, puis appuie sur PLAY de B.','b.play',()=>D.b.run&&Math.abs(lm())<.45]],m:()=>D.b.run&&Math.abs(lm())>=.45?`Raté de ${fr(Math.abs(lm()))} temps. Appuie sur CUE de B et recommence.`:'',w:'B est parti en phrase : ses changements tomberont avec ceux de A.'},
+{id:'basses',n:'Échanger les basses',g:'De la disco à la house : B entre sans graves, puis les deux échangent.',a:'d3',b:'h1',s:()=>{eq();D.b.low=0;D.b.vol=0},t:[pA,['Lance B : son volume est fermé, la salle ne l\'entend pas.','b.play',both],['Cale B avec SYNC.','b.sync',tight],['Monte le volume de B.','b.vol',()=>D.b.vol>85],['Coupe les graves de A.','a.low',()=>D.a.low<8],['Rends les graves à B, au centre.','b.low',()=>D.b.low>=45],['Baisse le volume de A.','a.vol',()=>D.a.vol<6]],w:'Ta première transition complète. Recommence en faisant l\'échange pile sur un temps 1.'},
+{id:'filtre',n:'Sortir au filtre',g:'De la tech house à la techno : A s\'amincit pendant que B prend la place.',a:'t4',b:'n2',s:()=>{eq();D.b.vol=0},t:[pA,['Lance B.','b.play',both],['Cale B avec SYNC.','b.sync',tight],['Tourne CFX de A loin vers la droite.','a.cfx',()=>D.a.cfx>80],['Monte le volume de B.','b.vol',()=>D.b.vol>85],['Ferme le volume de A.','a.vol',()=>D.a.vol<6],['Remets CFX de A au centre.','a.cfx',()=>D.a.cfx===50]],w:'Propre. Le dernier geste est celui qu\'on oublie le plus.'},
+{id:'echo',n:'Changer de BPM à l\'écho',g:'De la funk à 100 à la techno à 132 : impossible à caler. On passe par un écho.',a:'f1',b:'n1',s:()=>{D.a.pos=16;D.a.next=64},t:[pA,['Appuie sur Echo out de A.','a.ec',()=>D.a.ec>0],['Lance B pendant que l\'écho s\'éteint.','b.play',()=>D.b.run]],w:'32 % d\'écart de tempo, et pourtant ça passe : les deux rythmes ne se sont jamais superposés.'},
+{id:'double',n:'Le double',g:'87 et 174 BPM : deux temps de B tiennent dans un temps de A.',a:'p1',b:'r1',t:[pA,['Lance B.','b.play',both],['Cale-le au jog, ou avec SYNC, et tiens deux secondes.','b.jog',()=>hold(tight())]],w:'Le hip-hop et la drum and bass partagent la même grille. Baisse le volume de A pour doubler l\'énergie.'},
+{id:'limite',n:'Entendre la limite',g:'Pousse une funk à la vitesse de la techno, pour entendre pourquoi on ne rattrape pas tout.',a:'f1',b:'n1',s:()=>{D.a.pos=16;D.a.next=64},t:[pA,['Éteins Master Tempo sur A.','a.mt',()=>!D.a.mt],['Passe la plage de A sur WIDE.','a.rg',()=>D.a.rg===50],['Pousse le TEMPO de A au-delà de +30 %.','a.tmp',()=>D.a.pct>30],['Rallume Master Tempo et compare.','a.mt',()=>D.a.mt]],w:'Même avec la hauteur corrigée, le groove n\'a plus rien de la funk d\'origine. Sur une voix, ce serait pire.'},
+{id:'libre',n:'Jeu libre',g:'Tous les genres, tous les morceaux, aucune consigne. Quelques duos à essayer :',a:'d1',b:'h2',t:[],duo:[['s2','f1','Soul vers funk'],['f4','d2','Funk vers disco'],['s3','d2','Soul vers disco'],['d3','h2','Disco vers house'],['h3','t1','House vers tech house'],['t4','n2','Tech house vers techno'],['f1','n1','Le grand écart']]}];
+E.splice(4,0,{id:'coupe',n:'Couper sur le 1',g:'La transition reine en funk : d\'un morceau à l\'autre, sans fondu.',a:'f1',b:'f2',s:()=>{D.a.pos=16;D.a.next=64;D.b.pos=16;D.b.next=64;X=0},t:[['Le crossfader est à gauche : seul A s\'entendra. Lance A.','a.play',()=>D.a.run],['Lance B au temps 1 d\'une mesure de A.','b.play',()=>D.b.run&&Math.abs(l4())<.45],['Attends le prochain temps 1, puis passe le crossfader à droite d\'un coup.','x.xf',()=>X>90]],m:()=>sp===1&&D.b.run&&Math.abs(l4())>=.45?`Raté de ${fr(Math.abs(l4()))} temps. CUE de B, puis recommence.`:'',w:'Net et sans bavure. Plus le morceau B démarre fort, mieux ça passe.'});
+E.splice(8,0,{id:'batteur',n:'Suivre un batteur live',g:'Le tempo de A flotte, comme sur un vrai disque disco. Garde B calé dessus pendant 8 secondes.',a:'d4',b:'d1',s:eq,t:[pA,['Lance B.','b.play',both],['Pousse ou freine B dès que les kicks s\'écartent. Tiens 8 secondes.','b.jog',()=>{const ok=both()&&Math.abs(ms())<45;held=ok?held+1:0;return held>39}]],m:()=>sp===2?`Calé depuis ${Math.floor(held/5)} s`:'',w:'C\'est le geste qui fait la différence sur la funk, la soul et la disco d\'époque.'});
+const l4=()=>{const m=((vis(D.a)-vis(D.b))%4+4)%4;return m>2?m-4:m};
+let cur=0,sp=0,done={};
+const mark=()=>{all('.hl',dk).forEach(x=>x.classList.remove('hl'));const t=E[cur].t[sp];if(t)el(t[1])?.classList.add('hl')};
+const exr=()=>{const e=E[cur],end=e.t.length&&sp>=e.t.length;all('button',$('xl')).forEach((b,i)=>{b.setAttribute('aria-pressed',i===cur);b.textContent=E[i].n+(done[E[i].id]?' ✓':'')});
+$('ex').innerHTML=`<h2>${e.n}</h2><p>${e.g}</p>${e.duo?`<div class="bs">${e.duo.map((d,i)=>`<button class="btn" data-d="${i}">${d[2]}</button>`).join('')}</div>`:`<ol>${e.t.map((t,i)=>`<li class="${i<sp?'ok':i===sp?'cur':''}">${t[0]}</li>`).join('')}</ol>`}<p id="xm" style="color:#c92c17;font-weight:650"></p>${end?`<p class="win">${e.w}</p>`:''}${e.duo?'':`<div class="bs">${end?'<button class="btn y" data-x="next">Exercice suivant</button>':''}<button class="btn o" data-x="redo">Recommencer</button></div>`}`;$('cs').className=end?'fin':'';$('cs').textContent=e.duo?'':end?'Exercice réussi.':`Étape ${sp+1} sur ${e.t.length} : ${e.t[sp][0]}`;mark()};
+const setup=i=>{halt();cur=i;sp=0;held=0;const e=E[i];for(const k in D){const o=D[k];Object.assign(o,mkd(ix(e[k])))}X=50;e.s?.();ui();$('hp').innerHTML='<b>À quoi sert ce bouton ?</b><br>Touche une commande : son rôle s\'affiche ici.';exr()};
+$('xl').innerHTML=E.map(()=>'<button></button>').join('');$('xl').onclick=e=>{const i=all('button',$('xl')).indexOf(e.target);if(i>=0){history.replaceState(null,'','#studio-'+E[i].id);setup(i)}};
+$('ex').onclick=e=>{const b=e.target.dataset;if(b.x==='redo')setup(cur);if(b.x==='next'){history.replaceState(null,'','#studio-'+E[cur+1].id);setup(cur+1)}if(b.d){const d=E[cur].duo[b.d];load('a',ix(d[0]));load('b',ix(d[1]));$('desk').scrollIntoView({block:'nearest'})}};
+let pgc='';setInterval(()=>{if(pgc!=='studio')return;const e=E[cur];if(e.m&&$('xm')){const t=sp<e.t.length?e.m():'';if($('xm').textContent!==t){$('xm').textContent=t;$('xm').style.color=t.startsWith('Raté')?'#c92c17':'#14713d';if(sp<e.t.length)$('cs').textContent=`Étape ${sp+1} sur ${e.t.length} : ${e.t[sp][0]} ${t}`}}if(sp<e.t.length&&e.t[sp][2]()){sp++;held=0;if(sp===e.t.length){done[e.id]=1;save()}exr()}},200);
+
+/* Affichage du rythme */
+const cv=$('wv'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;const TI={Intro:'Bon endroit pour faire entrer ce morceau.',Couplet:'La basse joue : coupe celle de l\'autre platine.',Groove:'La basse joue : coupe celle de l\'autre platine.',Refrain:'Moment fort : laisse-le vivre, ne superpose rien.',Drop:'Moment fort : laisse-le vivre, ne superpose rien.',Break:'Plus de kick : bon moment pour un écho ou une entrée.',Outro:'Lance l\'autre platine et sors d\'ici.'},put=(e,t)=>{if(e.textContent!==t)e.textContent=t},mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const player=(k,d,p)=>{const z=sec(d,p),TOT=tt(d),q=p%TOT,own=S[d.i].own;put($('ps-'+k),`${z.n}, mesure ${z.b+1}/${z.l}`);put($('ti-'+k),mmss(q*60/d.bpm)+' / '+mmss(TOT*60/d.bpm));$('tm-'+k).lastElementChild.style.left=q/TOT*100+'%';
+const M=$('ms-'+k);if(M.children.length!==z.l)M.innerHTML='<i></i>'.repeat(z.l);[...M.children].forEach((x,i)=>x.className=i<z.b?'p':i===z.b?'n':'');const t=Math.floor(p+.001)%4;[...$('t4-'+k).children].forEach((x,i)=>x.className=i===t?'n':'');
+put($('ad-'+k),d.lp!==null?'Boucle active : ces 2 mesures se répètent.':z.left<=2?`Prépare-toi : ${z.nx} dans ${z.left} mesure${z.left>1?'s':''}.`:own?`Phrase suivante dans ${z.left} mesures. Lance l'autre platine au début d'une phrase.`:`${TI[z.n]} ${z.nx} dans ${z.left} mesures.`)};
+let last='',cn=-1;
+const draw=()=>{requestAnimationFrame(draw);if(pgc==='bases'&&D.a.run){const i=Math.floor(at(D.a))%32;if(i!==cn){cn=i;all('i',$('cnt')).forEach((x,j)=>x.classList.toggle('now',j===i))}return}
+if(pgc!=='studio')return;const r=devicePixelRatio||1,W=cv.clientWidth,Ht=104;if(cv.width!==Math.round(W*r)){cv.width=Math.round(W*r);cv.height=Ht*r}g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,W,Ht);const pps=Math.max(110,W/5);
+for(const[k,c,y]of[['a','#f2452d',50],['b','#6f8aff',54]]){const d=D[k],p=vis(d),up=k==='a',s=pps*60/d.bpm,z=S[d.i];let sn;if(z.own){g.fillStyle=c;const ps=z.fs*z.spb;for(let x=0;x<W;x+=2){const b=p+(x-W/2)/s,j=Math.floor(z.off*z.fs+b*ps);if(b<0||j<0||j>=z.pk.length)continue;let m=0;for(let q=j;q<j+Math.max(1,2/s*ps)&&q<z.pk.length;q++)m=Math.max(m,z.pk[q]);const h=m**1.6*34;g.globalAlpha=.9;g.fillRect(x,up?y-h:y,1.6,h)}for(let b=Math.max(0,Math.floor(p-W/2/s));b<p+W/2/s;b++){const x=W/2+(b-p)*s,B=b%4===0;g.globalAlpha=B?.9:.35;g.fillStyle=b%32===0?'#ffd21f':'#fff';g.fillRect(x-1,up?0:y,B?2:1,50);if(B){g.globalAlpha=1;g.font='700 13px Archivo,Arial,sans-serif';g.fillText(Math.floor(b/4)%8+1,x+4,up?12:Ht-3)}}}else for(let i=Math.max(0,Math.floor((p-W/2/s)*4)-1);i<(p+W/2/s)*4+1;i++){const x=W/2+(i/4-p)*s,q=i%16,I=q?null:sec(d,i/4);if(!q)sn=I.n;else sn??=sec(d,i/4).n;const K=sn!=='Break'&&z.k[q]==='x',N=sn!=='Break'&&z.s[q]==='x',H=z.h[q]!=='.';if(I){const st=I.b===0;g.globalAlpha=st?1:.5;g.fillStyle=st?'#ffd21f':'#fff';g.fillRect(x-1,up?0:y,st?3:1,50);g.globalAlpha=1;g.font='700 13px Archivo,Arial,sans-serif';g.fillText(st?I.n:I.b+1,x+4,up?12:Ht-3)}if(!K&&!N&&!H)continue;const h=K?34:N?24:9;g.fillStyle=N&&!K?'#fff':c;g.globalAlpha=K?1:N?.75:.55;g.beginPath();g.moveTo(x,y);g.lineTo(x,up?y-h:y+h);g.lineTo(x+(K?9:5),y);g.fill()}
+$('j-'+k).firstElementChild.style.transform=still?'':`rotate(${(p*66.7)%360}deg)`;player(k,d,p)}
+g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(W/2-1,0,2,Ht);
+const q=Math.abs(df()),o=Math.round(ms());let s;if(!D.a.run&&!D.b.run)s='Rien ne joue. Appuie sur PLAY.';else if(!both())s=(D.a.run?'A':'B')+' joue seul.';else if(q>.15)s=q/D.b.bpm>.1?'Écart trop grand pour un calage propre : coupe, écho ou autre son.':`B va ${df()>0?'plus vite':'moins vite'} que A : ${fr(q)} BPM d'écart.`;else s=Math.abs(o)<28?'Calé : les kicks tombent ensemble.':`Même tempo, B est ${o>0?'en avance':'en retard'} de ${Math.abs(Math.round(o/5)*5)} ms : ${o>0?'freine':'pousse'} B.`;if(s!==last)$('st').textContent=last=s};
+$('lis').onclick=async()=>{if(D.a.run){halt();$('lis').textContent='Écouter et compter';return}setup(0);load('a',ix('h1'));D.a.pos=32;await play('a');$('lis').textContent='Arrêter'};
+
+/* Navigation */
+let seen={};try{const j=JSON.parse(localStorage.getItem('mix-vu')||'{}');seen=j.s||{};done=j.d||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('mix-vu',JSON.stringify({s:seen,d:done}))}catch(e){}};
+const P=all('.pg').map(el=>({el,id:el.dataset.id,t:el.dataset.t,d:el.dataset.d,off:'off'in el.dataset,l:all('article[data-id]',el)}));
+const F=P.filter(p=>p.l.length&&!p.off).flatMap(p=>p.l.map(a=>({h:p.id+'-'+a.dataset.id,t:a.dataset.t,p})));
+for(const p of P)if(p.l.length){const b=document.createElement('div');b.innerHTML=`<div class="ph pad"><div class="in"><h1>${p.t}</h1><p>${p.d}</p></div></div><div class="pad"><div class="in bd"><nav class="sd" aria-label="Leçons"></nav><div class="ms"><select aria-label="Choisir une leçon">${p.l.map((a,i)=>`<option value="${p.id}-${a.dataset.id}">${i+1} sur ${p.l.length} : ${a.dataset.t}</option>`).join('')}</select></div><div class="ct"></div></div></div>`;p.sd=b.querySelector('.sd');p.sl=b.querySelector('select');p.sl.onchange=()=>location.hash=p.sl.value;const c=b.querySelector('.ct');for(const a of p.l){const h=document.createElement('h2');h.textContent=a.dataset.t;a.prepend(h);c.append(a)}p.nx=document.createElement('div');p.nx.className='nx';c.append(p.nx);p.el.append(...b.children)}
+const cat=P.filter(p=>!p.off),hr=p=>'#'+p.id+(p.l.length?'-'+p.l[0].dataset.id:'');
+$('menu').innerHTML=cat.map(p=>`<a href="${hr(p)}" data-p="${p.id}">${p.t}</a>`).join('');
+$('mb').onclick=()=>$('mb').setAttribute('aria-expanded',$('menu').classList.toggle('open'));
+const li=(h,t,v)=>`<li><a href="#${h}"><span>${t}</span>${v?'<span class="vu">✓ vu</span>':''}</a></li>`;
+const home=()=>{$('cats').innerHTML=cat.filter(p=>p.id!=='accueil').map(p=>`<div><h2><a href="${hr(p)}">${p.t}</a></h2><p>${p.d||'Des morceaux par genre, des exercices guidés et un mode libre.'}</p><ul>${p.id==='studio'?E.map(e=>li('studio-'+e.id,e.n,done[e.id])).join(''):p.l.map(a=>li(p.id+'-'+a.dataset.id,a.dataset.t,seen[p.id+'-'+a.dataset.id])).join('')}</ul></div>`).join('');const n=F.find(f=>!seen[f.h]);if(n&&Object.keys(seen).length){$('res').href='#'+n.h;$('res').textContent='Reprendre : '+n.t}};
+const route=(first)=>{const h=location.hash.slice(1),i=h.indexOf('-'),id=i<0?h:h.slice(0,i),sub=i<0?'':h.slice(i+1),p=P.find(x=>x.id===id)||P[0];if(p.id!=='studio'||pgc!=='studio')halt();$('lis').textContent='Écouter et compter';all('.now',$('cnt')).forEach(x=>x.classList.remove('now'));pgc=p.id;
+for(const q of P)q.el.hidden=q!==p;all('a',$('menu')).forEach(a=>a.dataset.p===p.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('menu').classList.remove('open');$('mb').setAttribute('aria-expanded',false);
+if(p.id==='studio'){const n=E.findIndex(e=>e.id===sub);setup(n<0?0:n)}else if(p.id==='accueil')home();
+else{const a=p.l.find(x=>x.dataset.id===sub)||p.l[0],k=p.id+'-'+a.dataset.id;for(const x of p.l)x.hidden=x!==a;seen[k]=1;save();p.sl.value=k;p.sd.innerHTML=p.l.map(x=>{const y=p.id+'-'+x.dataset.id;return`<a href="#${y}" aria-current="${x===a}"><span>${x.dataset.t}</span>${seen[y]?'<span class="vu" aria-label="vu">✓</span>':''}</a>`}).join('');
+const n=F.findIndex(f=>f.h===k),pv=F[n-1],nt=F[n+1];p.nx.innerHTML=(n>0?`<a class="btn o" href="#${pv.h}">Précédent : ${pv.t}</a>`:'')+(n>=0?nt?`<a class="btn" href="#${nt.h}">Suivant : ${nt.p!==p?nt.p.t+', ':''}${nt.t}</a>`:'<a class="btn" href="#studio">Passer au studio</a>':'')}
+if(!first)scrollTo(0,0)};
+addEventListener('hashchange',()=>route());ui();route(1);draw();
+}
+</script>
+</body>
+</html>
